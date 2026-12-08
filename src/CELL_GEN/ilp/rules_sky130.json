@@ -1,0 +1,2785 @@
+{
+ "_source": "SkyWater SKY130 periphery rules, https://skywater-pdk.readthedocs.io/en/main/rules/periphery.html (SkyWater PDK documentation, Apache License 2.0)",
+ "_format": "rule name -> {value, unit, flags, desc} as in the rule tables; value is a number for single-number rules, the text for expressions (e.g. \"0.2*L\"), absent when the table gives none; flags as in the table legend (P periphery only, NC not checked by DRC, ...); a name used by several table rows holds a list",
+ "rules": {
+  "x.1a": {
+   "value": 0.001,
+   "unit": "mm",
+   "desc": "p1m.md (OPC), DECA and AMKOR layers (pi1.dg, pmm.dg, rdl.dg, pi2.dg, ubm.dg, bump.dg) and mask data for p1m, met1, via, met2 must be on a grid of mm"
+  },
+  "x.1b": {
+   "value": 0.005,
+   "unit": "mm",
+   "desc": "Data for SKY130 layout and mask on all layers except those mentioned in 1a must be on a grid of mm (except inside Seal ring)"
+  },
+  "x.2": [
+   {
+    "desc": "Angles permitted on: diff"
+   },
+   {
+    "value": "n x 90",
+    "unit": "deg",
+    "desc": "Angles permitted on: diff except for: diff inside “advSeal_6µm* OR cuPillarAdvSeal_6µm*” pcell, diff rings around the die at min total L>1000 µm and W=0.3 µm"
+   },
+   {
+    "value": "n x 90",
+    "unit": "deg",
+    "desc": "Angles permitted on: tap (except inside areaid.en), poly (except for ESD flare gates or gated_npn), li1(periphery), licon1, capm, mcon, via, via2. Anchors are exempted."
+   },
+   {
+    "value": "n x 90",
+    "unit": "deg",
+    "desc": "Angles permitted on: via3 and via4. Anchors are exempted."
+   }
+  ],
+  "x.2a": {
+   "desc": "Analog circuits identified by areaid.analog to use rectangular diff and tap geometries only; that are not to be merged into more complex shapes (T’s or L’s)"
+  },
+  "x.2c": {
+   "desc": "45 degree angles allowed on diff, tap inside UHVI"
+  },
+  "x.3": {
+   "desc": "Angles permitted on all other layers and in the seal ring for all the layers"
+  },
+  "x.3a": {
+   "value": "n x 45",
+   "unit": "deg",
+   "desc": "Angles permitted on all other layers except WLCSP layers (pmm, rdl, pmm2, ubm and bump)"
+  },
+  "x.4": {
+   "flags": "NC",
+   "desc": "Electrical DR cover layout guidelines for electromigration"
+  },
+  "x.5": {
+   "flags": "AL",
+   "desc": "All “pin”polygons must be within the “drawing” polygons of the layer"
+  },
+  "x.6": {
+   "desc": "All intra-layer separation checks will include a notch check"
+  },
+  "x.7": {
+   "flags": "NC",
+   "desc": "Mask layer line and space checks must be done on all layers (checked with s.x rules)"
+  },
+  "x.8": {
+   "flags": "NC",
+   "desc": "Use of areaid “core” layer (“coreid”) must be approved by technology"
+  },
+  "x.9": [
+   {
+    "desc": "Shapes on maskAdd or maskDrop layers (“serifs”) are allowed in core only. Exempted are: cfom md/mp inside “advSeal_6um* OR cuPillarAdvSeal_6um*” pcell diff rings around the die at min total L>1000 um and W=0.3 um, and PMM/PDMM inside areaid:sl"
+   },
+   {
+    "desc": "Shapes on maskAdd or maskDrop layers (“serifs”) are allowed in core only. PMM/PDMM inside areaid:sl are excluded."
+   }
+  ],
+  "x.10": {
+   "desc": "Res purpose layer for (diff, poly) cannot overlap licon1"
+  },
+  "x.11": [
+   {
+    "flags": "LVS",
+    "desc": "Metal fuses are drawn in met2"
+   },
+   {
+    "flags": "LVS",
+    "desc": "Metal fuses are drawn in met3"
+   },
+   {
+    "flags": "LVS",
+    "desc": "Metal fuses are drawn in met4"
+   }
+  ],
+  "x.n12an12bn12c": {
+   "flags": "F",
+   "desc": "To comply with the minimum spacing requirement for layer X in the frame: Spacing of areaid.mt to any non-ID layer Enclosure of any non-ID layer by areaid.mt Rules exempted for cells with name “*_buildspace”"
+  },
+  "x.12d": [
+   {
+    "flags": "F",
+    "desc": "Spacing of areaid.mt to huge_metX (Exempt met3.dg)"
+   },
+   {
+    "flags": "F",
+    "desc": "Spacing of areaid.mt to huge_metX (Exempt met5.dg)"
+   }
+  ],
+  "x.12e": [
+   {
+    "flags": "F",
+    "desc": "Enclosure of huge_metX by areaid.mt (Exempt met3.dg)"
+   },
+   {
+    "flags": "F",
+    "desc": "Enclosure of huge_metX by areaid.mt (Exempt met5.dg)"
+   }
+  ],
+  "x.13": {
+   "desc": "Spacing between features located across areaid:ce is checked by …"
+  },
+  "x.14": {
+   "desc": "Width of features straddling areaid:ce is checked by …"
+  },
+  "x.15a": {
+   "flags": "P",
+   "desc": "Drawn compatible, mask, and waffle-drop layers are allowed only inside areaid:mt (i.e., etest modules), or inside areaid:sl (i.e., between the outer and inner areaid:sl edges, but not in the die) or inside areaid:ft (i.e., frame, blankings). Exception: FOM/P1M/Metal waffle drop are allowed inside the die"
+  },
+  "x.15b": {
+   "flags": "EXEMPT",
+   "desc": "Rule X.15a exempted for cpmm.dg inside cellnames “PadPLfp”, “padPLhp”, “padPLstg” and “padPLwlbi” (for the SKY130di-5r-gsmc flow)"
+  },
+  "x.16": {
+   "desc": "Die must not overlap areaid.mt (rule waived for test chips and exempted for cellnames “tech_CD_”, “_techCD_”, “lazX_*” or “lazY_*” )"
+  },
+  "x.17": {
+   "desc": "All labels must be within the “drawing” polygons of the layer; This check is enabled by using switch “floating_labels”; Identifies floating labels which appear as warnings in LVS. Using this check would enable cleaner LVS run; Not a gate for tapeout"
+  },
+  "x.18": {
+   "flags": "RR",
+   "desc": "Use redundant mcon, via, via2, via3 and via4 (Locations where additional vias/contacts can be added to existing single vias/contacts will be identified by this rule). Single via under areaid.core and areaid.standarc are excluded from the single via check"
+  },
+  "x.19": {
+   "desc": "Lower left corner of the seal ring should be at origin i.e (0,0)"
+  },
+  "x.20": {
+   "desc": "Min spacing between pins on the same layer (center to center); Check enabled by switch “IP_block”"
+  },
+  "x.21": {
+   "desc": "prunde.dg is allowed only inside areaid.mt or areaid.sc"
+  },
+  "x.22": {
+   "flags": "RC",
+   "desc": "No floating interconnects (poly, li1, met1-met5) or capm allowed; Rule flags interconnects with no path to poly, difftap or metal pins. Exempt floating layers can be excluded using poly_float, li1_float, m1_float, m2_float, m3_float, m4_float and m5_float text labels. Also flags an error if these text labels are placed on connected layers (not floating) and if the labels are not over the appropriate metal layer. If floating interconnects need to be connected at a higher level (Parent IP or Full chip), such floating interconnects can be exempted using poly_tie, li1_tie, m1_tie, m2_tie, m3_tie, m4_tie and m5_tie text labels. It is the responsibility of the IP owner and chip/product owner to communicate and agree to the node each of these texted lines is connected to, if there is any risk to how a line is tied, and to what node. Only metals outside areaid.stdcell are checked. The following are exempt from x.22 violations: _techCD_ , inductor.dg, modulecut, capacitors and s8blerf The ‘notPublicCell’ switch will deactivate this rule"
+  },
+  "x.23a": {
+   "desc": "areaid.sl must not overlap diff"
+  },
+  "x.23b": {
+   "desc": "diff cannot straddle areaid.sl"
+  },
+  "x.23c": {
+   "desc": "areaid.sl must not overlap tap, poly, li1 and metX"
+  },
+  "x.23d": {
+   "desc": "areaid.sl must not overlap tap, poly"
+  },
+  "x.23e": {
+   "desc": "areaid:sl must not overlap li1 and metX for pcell “advSeal_6um”"
+  },
+  "x.23f": {
+   "flags": "RR",
+   "desc": "areaid:SubstrateCut (areaid.st, local_sub) must not straddle p+ tap"
+  },
+  "x.24": {
+   "desc": "condiode label must be in iso_pwell"
+  },
+  "x.25": {
+   "desc": "pnp.dg must be only within cell name “s8rf_pnp”, “s8rf_pnp5x” or “s8tesd_iref_pnp”, “stk14ecx_*”"
+  },
+  "x.26": {
+   "desc": "“advSeal_6um” pcell must overlap diff"
+  },
+  "x.27": {
+   "flags": "RR",
+   "desc": "If the sealring is present, then partnum is required. To exempt the requirement, place text.dg saying “partnum_not_necessary”. “partnum*block” pcell should be used instead of “partnum*” pcells"
+  },
+  "x.28": {
+   "desc": "Min width of areaid.sl"
+  },
+  "x.29": {
+   "desc": "nfet must be enclosed by dnwell. Rule is checked when switch nfet_in_dnwell is turned on."
+  },
+  "dnwell.2": {
+   "value": 3.0,
+   "unit": "um",
+   "desc": "Min width of deep nwell"
+  },
+  "dnwell.3": {
+   "value": 6.3,
+   "unit": "um",
+   "desc": "Min spacing between deep nwells. Rule exempt inside UHVI."
+  },
+  "dnwell.3a": {
+   "desc": "Min spacing between deep nwells on same net inside UHVI."
+  },
+  "dnwell.3b": {
+   "desc": "Min spacing between deep-nwells inside UHVI and deep-nwell outside UHVI"
+  },
+  "dnwell.3c": {
+   "desc": "Min spacing between deep-nwells inside UHVI and nwell outsideUHVI"
+  },
+  "dnwell.3d": {
+   "desc": "Min spacing between deep-nwells inside UHVI on different nets"
+  },
+  "dnwell.4": {
+   "desc": "Dnwell can not overlap pnp:dg"
+  },
+  "dnwell.5": {
+   "desc": "P+_diff can not straddle Dnwell"
+  },
+  "dnwell.6": {
+   "desc": "RF NMOS must be enclosed by deep nwell (RF FETs are listed in $DESIGN/config/tech/model_set/calibre/fixed_layout_model_map of corresponding techs)"
+  },
+  "dnwell.7": {
+   "desc": "Dnwell can not straddle areaid:substratecut"
+  },
+  "nwell.1": {
+   "value": 0.84,
+   "unit": "um",
+   "desc": "Width of nwell"
+  },
+  "nwell.2a": {
+   "value": 1.27,
+   "unit": "um",
+   "desc": "Spacing between two n-wells"
+  },
+  "nwell.2b": {
+   "desc": "Manual merge wells if less than minimum"
+  },
+  "nwell.4": {
+   "desc": "All n-wells will contain metal-contacted tap (rule checks only for licon on tap) . Rule exempted from high voltage cells inside UHVI"
+  },
+  "nwell.5": {
+   "value": 0.4,
+   "unit": "um",
+   "flags": "TC",
+   "desc": "Deep nwell must be enclosed by nwell by atleast… Exempted inside UHVI or areaid.lw Nwells can merge over deep nwell if spacing too small (as in rule nwell.2)"
+  },
+  "nwell.5a": {
+   "desc": "min enclosure of nwell by dnwell inside UHVI"
+  },
+  "nwell.5b": {
+   "desc": "nwell inside UHVI must not be on the same net as nwell outside UHVI"
+  },
+  "nwell.6": {
+   "value": 1.03,
+   "unit": "um",
+   "flags": "TC",
+   "desc": "Min enclosure of nwell hole by deep nwell outside UHVI"
+  },
+  "nwell.7": {
+   "value": 4.5,
+   "unit": "um",
+   "flags": "TC",
+   "desc": "Min spacing between nwell and deep nwell on separate nets Spacing between nwell and deep nwell on the same net is set by the sum of the rules nwell.2 and nwell.5. By default, DRC run on a cell checks for the separate-net spacing, when nwell and deep nwell nets are separate within the cell hierarchy and are joined in the upper hierarchy. To allow net names to be joined and make the same-net rule applicable in this case, the “joinNets” switch should be turned on. waffle_chip"
+  },
+  "pwbm.1": {
+   "desc": "Min width of pwbm.dg"
+  },
+  "pwbm.2": {
+   "desc": "Min spacing between two pwbm.dg inside UHVI"
+  },
+  "pwbm.3": {
+   "desc": "Min enclosure of dnwell:dg by pwbm.dg inside UHVI (exempt pwbm hole inside dnwell)"
+  },
+  "pwbm.4": {
+   "desc": "dnwell inside UHVI must be enclosed by pwbm (exempt pwbm hole inside dnwell)"
+  },
+  "pwbm.5": {
+   "desc": "Min Space between two pwbm holes inside UHVI"
+  },
+  "pwdem.1": {
+   "desc": "Min width of pwdem.dg"
+  },
+  "pwdem.2": {
+   "desc": "Min spacing between two pwdem.dg inside UHVI on same net"
+  },
+  "pwdem.3": {
+   "desc": "Min enclosure of pwdem:dg by pwbm.dg inside UHVI"
+  },
+  "pwdem.4": {
+   "desc": "pwdem.dg must be enclosed by UHVI"
+  },
+  "pwdem.5": {
+   "desc": "pwdem.dg inside UHVI must be enclosed by deep nwell"
+  },
+  "pwdem.6": {
+   "desc": "Min enclosure of pwdem:dg by deep nwell inside UHVI"
+  },
+  "hvtp.1": {
+   "value": 0.38,
+   "unit": "um",
+   "desc": "Min width of hvtp"
+  },
+  "hvtp.2": {
+   "value": 0.38,
+   "unit": "um",
+   "desc": "Min spacing between hvtp to hvtp"
+  },
+  "hvtp.3": {
+   "value": 0.18,
+   "unit": "um",
+   "flags": "P",
+   "desc": "Min enclosure of pfet by hvtp"
+  },
+  "hvtp.4": {
+   "value": 0.18,
+   "unit": "um",
+   "flags": "P",
+   "desc": "Min spacing between pfet and hvtp"
+  },
+  "hvtp.5": {
+   "value": 0.265,
+   "unit": "um^2",
+   "desc": "Min area of hvtp"
+  },
+  "hvtp.6": {
+   "value": 0.265,
+   "unit": "um^2",
+   "desc": "Min area of hvtp Holes"
+  },
+  "hvtr.1": {
+   "value": 0.38,
+   "unit": "um",
+   "desc": "Min width of hvtr"
+  },
+  "hvtr.2": {
+   "value": 0.38,
+   "unit": "um",
+   "desc": "Min spacing between hvtp to hvtr"
+  },
+  "hvtr.3": {
+   "value": 0.18,
+   "unit": "um",
+   "flags": "P",
+   "desc": "Min enclosure of pfet by hvtr"
+  },
+  "lvtn.1a": {
+   "value": 0.38,
+   "unit": "um",
+   "desc": "Min width of lvtn"
+  },
+  "lvtn.2": {
+   "value": 0.38,
+   "unit": "um",
+   "desc": "Min space lvtn to lvtn"
+  },
+  "lvtn.3a": {
+   "value": 0.18,
+   "unit": "um",
+   "flags": "P",
+   "desc": "Min spacing of lvtn to gate. Rule exempted inside UHVI."
+  },
+  "lvtn.3b": {
+   "value": 0.235,
+   "unit": "um",
+   "flags": "P",
+   "desc": "Min spacing of lvtn to pfet along the S/D direction"
+  },
+  "lvtn.4b": {
+   "value": 0.18,
+   "unit": "um",
+   "flags": "P",
+   "desc": "Min enclosure of gate by lvtn. Rule exempted inside UHVI."
+  },
+  "lvtn.9": {
+   "value": 0.38,
+   "unit": "um",
+   "desc": "Min spacing, no overlap, between lvtn and hvtp"
+  },
+  "lvtn.10": {
+   "value": 0.38,
+   "unit": "um",
+   "desc": "Min enclosure of lvtn by (nwell not overlapping Var_channel) (exclude coincident edges)"
+  },
+  "lvtn.12": {
+   "value": 0.38,
+   "unit": "um",
+   "desc": "Min spacing between lvtn and (nwell inside areaid.ce)"
+  },
+  "lvtn.13": {
+   "value": 0.265,
+   "unit": "um^2",
+   "desc": "Min area of lvtn"
+  },
+  "lvtn.14": {
+   "value": 0.265,
+   "unit": "um^2",
+   "desc": "Min area of lvtn Holes"
+  },
+  "ncm.X.2": {
+   "desc": "Ncm overlapping areaid:ce is checked for core rules only"
+  },
+  "ncm.X.3": {
+   "flags": "TC",
+   "desc": "Ncm overlapping core cannot overlap N+diff in periphery"
+  },
+  "ncm.1": {
+   "value": 0.38,
+   "unit": "um",
+   "desc": "Width of ncm"
+  },
+  "ncm.2a": {
+   "value": 0.38,
+   "unit": "um",
+   "desc": "Spacing of ncm to ncm"
+  },
+  "ncm.2b": {
+   "desc": "Manual merge ncm if space is below minimum"
+  },
+  "ncm.3": {
+   "value": 0.18,
+   "unit": "um",
+   "flags": "P",
+   "desc": "Min enclosure of P+diff by Ncm"
+  },
+  "ncm.4": {
+   "value": 0.18,
+   "unit": "um",
+   "flags": "P",
+   "desc": "Min enclosure of P+diff within (areaid:ed AndNot areaid:de) by Ncm"
+  },
+  "ncm.5": {
+   "value": 0.23,
+   "unit": "um",
+   "flags": "P",
+   "desc": "Min space, no overlap, between ncm and (LVTN_gate) OR (diff containing lvtn)"
+  },
+  "ncm.6": {
+   "value": 0.2,
+   "unit": "um",
+   "flags": "P",
+   "desc": "Min space, no overlap, between ncm and nfet"
+  },
+  "ncm.7": {
+   "value": 0.265,
+   "unit": "um^2",
+   "desc": "Min area of ncm"
+  },
+  "ncm.8": {
+   "value": 0.265,
+   "unit": "um^2",
+   "desc": "Min area of ncm Holes"
+  },
+  "difftap.1": {
+   "value": 0.15,
+   "unit": "um",
+   "flags": "P",
+   "desc": "Width of diff or tap"
+  },
+  "difftap.2": {
+   "value": 0.42,
+   "unit": "um",
+   "flags": "P",
+   "desc": "Minimum channel width (Diff And Poly) except for FETs inside areaid.sc: Rule exempted in the SP8* flows only, for the cells listed in rule difftap.2a"
+  },
+  "difftap.2a": {
+   "unit": "um",
+   "flags": "P",
+   "desc": "Minimum channel width (Diff And Poly) for cell names “s8cell_ee_plus_sseln_a”, “s8cell_ee_plus_sseln_b”, “s8cell_ee_plus_sselp_a”, “s8cell_ee_plus_sselp_b” , “s8fpls_pl8”, “s8fpls_rdrv4” , “s8fpls_rdrv4f” and “s8fpls_rdrv8”"
+  },
+  "difftap.2b": {
+   "value": 0.36,
+   "unit": "um",
+   "flags": "P",
+   "desc": "Minimum channel width (Diff And Poly) for FETs inside areaid.sc"
+  },
+  "difftap.3": {
+   "value": 0.27,
+   "unit": "um",
+   "desc": "Spacing of diff to diff, tap to tap, or non-abutting diff to tap"
+  },
+  "difftap.4": {
+   "value": 0.29,
+   "desc": "Min tap bound by one diffusion"
+  },
+  "difftap.5": {
+   "value": 0.4,
+   "flags": "P",
+   "desc": "Min tap bound by two diffusions"
+  },
+  "difftap.6": {
+   "desc": "Diff and tap are not allowed to extend beyond their abutting edge"
+  },
+  "difftap.7": {
+   "value": 0.13,
+   "unit": "um",
+   "flags": "NE",
+   "desc": "Spacing of diff/tap abutting edge to a non-conciding diff or tap edge"
+  },
+  "difftap.8": {
+   "value": 0.18,
+   "unit": "um",
+   "flags": "DE NE P",
+   "desc": "Enclosure of (p+) diffusion by N-well. Rule exempted inside UHVI."
+  },
+  "difftap.9": {
+   "value": 0.34,
+   "unit": "um",
+   "flags": "DE NE P",
+   "desc": "Spacing of (n+) diffusion to N-well outside UHVI"
+  },
+  "difftap.10": {
+   "value": 0.18,
+   "unit": "um",
+   "flags": "NE P",
+   "desc": "Enclosure of (n+) tap by N-well. Rule exempted inside UHVI."
+  },
+  "difftap.11": {
+   "value": 0.13,
+   "unit": "um",
+   "desc": "Spacing of (p+) tap to N-well. Rule exempted inside UHVI."
+  },
+  "difftap.12": {
+   "flags": "NC",
+   "desc": "ESD_nwell_tap is considered shorted to the abutting diff"
+  },
+  "difftap.13": {
+   "desc": "Diffusion or the RF FETS in Table H5 is defined by Ldiff and Wdiff."
+  },
+  "tunm.1": {
+   "value": 0.41,
+   "unit": "um",
+   "desc": "Min width of tunm"
+  },
+  "tunm.2": {
+   "value": 0.5,
+   "unit": "um",
+   "desc": "Min spacing of tunm to tunm"
+  },
+  "tunm.3": {
+   "value": 0.095,
+   "desc": "Extension of tunm beyond (poly and diff)"
+  },
+  "tunm.4": {
+   "value": 0.095,
+   "unit": "um",
+   "desc": "Min spacing of tunm to (poly and diff) outside tunm"
+  },
+  "tunm.5": {
+   "desc": "(poly and diff) may not straddle tunm"
+  },
+  "tunm.6a": {
+   "flags": "TC",
+   "desc": "Tunm outside deep n-well is not allowed"
+  },
+  "tunm.7": {
+   "value": 0.672,
+   "unit": "um^2",
+   "desc": "Min tunm area"
+  },
+  "tunm.8": {
+   "desc": "tunm must be enclosed by areaid.ce"
+  },
+  "poly.X.1": {
+   "desc": "All FETs would be checked for W/Ls as documented in spec 001-02735 (Exempt FETs that are pruned; exempt for W/L’s inside areaid.sc and inside cell name scs8*decap* and listed in the MRGA as a decap only W/L)"
+  },
+  "poly.X.1a": {
+   "desc": "Min & max dummy_poly L is equal to min L allowed for corresponding device type (exempt rule for dummy_poly in cells listed on Table H3)"
+  },
+  "poly.1a": {
+   "value": 0.15,
+   "unit": "um",
+   "desc": "Width of poly"
+  },
+  "poly.1b": {
+   "value": 0.35,
+   "unit": "um",
+   "desc": "Min channel length (poly width) for pfet overlapping lvtn (exempt rule for dummy_poly in cells listed on Table H3)"
+  },
+  "poly.2": {
+   "value": 0.21,
+   "unit": "um",
+   "desc": "Spacing of poly to poly except for poly.c2 and poly.c3; Exempt cell: sr_bltd_eq where it is same as poly.c2"
+  },
+  "poly.3": {
+   "value": 0.33,
+   "unit": "um",
+   "desc": "Min poly resistor width"
+  },
+  "poly.4": {
+   "value": 0.075,
+   "unit": "um",
+   "flags": "P",
+   "desc": "Spacing of poly on field to diff (parallel edges only)"
+  },
+  "poly.5": {
+   "value": 0.055,
+   "unit": "um",
+   "flags": "P",
+   "desc": "Spacing of poly on field to tap"
+  },
+  "poly.6": {
+   "value": 0.3,
+   "unit": "um",
+   "flags": "P",
+   "desc": "Spacing of poly on diff to abutting tap (min source)"
+  },
+  "poly.7": {
+   "value": 0.25,
+   "flags": "P",
+   "desc": "Extension of diff beyond poly (min drain)"
+  },
+  "poly.8": {
+   "value": 0.13,
+   "flags": "P",
+   "desc": "Extension of poly beyond diffusion (endcap)"
+  },
+  "poly.9": {
+   "value": 0.48,
+   "unit": "um",
+   "desc": "Poly resistor spacing to poly or spacing (no overlap) to diff/tap"
+  },
+  "poly.10": {
+   "desc": "Poly can’t overlap inner corners of diff"
+  },
+  "poly.11": {
+   "desc": "No 90 deg turns of poly on diff"
+  },
+  "poly.12": {
+   "flags": "P",
+   "desc": "(Poly NOT (nwell NOT hvi)) may not overlap tap; Rule exempted for cell name “s8fgvr_n_fg2” and gated_npn and inside UHVI."
+  },
+  "poly.15": {
+   "desc": "Poly must not overlap diff:rs"
+  },
+  "poly.16": {
+   "desc": "Inside RF FETs defined in Table H5, poly cannot overlap poly across multiple adjacent instances"
+  },
+  "rpm.1a": {
+   "value": 1.27,
+   "unit": "um",
+   "desc": "Min width of rpm"
+  },
+  "rpm.1b": {
+   "value": 0.35,
+   "unit": "um",
+   "desc": "Min/Max prec_resistor width xhrpoly_0p35"
+  },
+  "rpm.1c": {
+   "value": 0.69,
+   "unit": "um",
+   "desc": "Min/Max prec_resistor width xhrpoly_0p69"
+  },
+  "rpm.1d": {
+   "value": 1.41,
+   "unit": "um",
+   "desc": "Min/Max prec_resistor width xhrpoly_1p41"
+  },
+  "rpm.1e": {
+   "value": 2.85,
+   "unit": "um",
+   "desc": "Min/Max prec_resistor width xhrpoly_2p85"
+  },
+  "rpm.1f": {
+   "value": 5.73,
+   "unit": "um",
+   "desc": "Min/Max prec_resistor width xhrpoly_5p73"
+  },
+  "rpm.1g": {
+   "desc": "Only 1 licon is allowed in xhrpoly_0p35 prec_resistor_terminal"
+  },
+  "rpm.1h": {
+   "desc": "Only 1 licon is allowed in xhrpoly_0p69 prec_resistor_terminal"
+  },
+  "rpm.1i": {
+   "desc": "Only 2 licons are allowed in xhrpoly_1p41 prec_resistor_terminal"
+  },
+  "rpm.1j": {
+   "desc": "Only 4 licons are allowed in xhrpoly_2p85 prec_resistor_terminal"
+  },
+  "rpm.1k": {
+   "desc": "Only 8 licons are allowed in xhrpoly_5p73 prec_resistor_terminal"
+  },
+  "rpm.2": {
+   "value": 0.84,
+   "unit": "um",
+   "desc": "Min spacing of rpm to rpm"
+  },
+  "rpm.3": {
+   "value": 0.2,
+   "desc": "rpm must enclose prec_resistor by atleast"
+  },
+  "rpm.4": {
+   "value": 0.11,
+   "unit": "um",
+   "desc": "prec_resistor must be enclosed by psdm by atleast"
+  },
+  "rpm.5": {
+   "value": 0.095,
+   "unit": "um",
+   "desc": "prec_resistor must be enclosed by npc by atleast"
+  },
+  "rpm.6": {
+   "value": 0.2,
+   "unit": "um",
+   "desc": "Min spacing, no overlap, of rpm and nsdm"
+  },
+  "rpm.7": {
+   "value": 0.2,
+   "unit": "um",
+   "desc": "Min spacing between rpm and poly"
+  },
+  "rpm.8": {
+   "desc": "poly must not straddle rpm"
+  },
+  "rpm.9": {
+   "value": 0.185,
+   "unit": "um",
+   "desc": "Min space, no overlap, between prec_resistor and hvntm"
+  },
+  "rpm.10": {
+   "desc": "Min spacing of rpm to pwbm"
+  },
+  "rpm.11": {
+   "desc": "rpm should not overlap or straddle pwbm except cells s8usbpdv2_csa_top s8usbpdv2_20vconn_sw_300ma_ovp_ngate_unit s8usbpdv2_20vconn_sw_300ma_ovp s8usbpdv2_20sbu_sw_300ma_ovp"
+  },
+  "varac.1": {
+   "value": 0.18,
+   "unit": "um",
+   "desc": "Min channel length (poly width) of Var_channel"
+  },
+  "varac.2": {
+   "value": 1.0,
+   "unit": "um",
+   "desc": "Min channel width (tap width) of Var_channel"
+  },
+  "varac.3": {
+   "value": 0.18,
+   "unit": "um",
+   "desc": "Min spacing between hvtp to Var_channel"
+  },
+  "varac.4": {
+   "value": 0.25,
+   "unit": "um",
+   "desc": "Min spacing of licon on tap to Var_channel"
+  },
+  "varac.5": {
+   "value": 0.15,
+   "unit": "um",
+   "desc": "Min enclosure of poly overlapping Var_channel by nwell"
+  },
+  "varac.6": {
+   "value": 0.27,
+   "unit": "um",
+   "desc": "Min spacing between VaracTap and difftap"
+  },
+  "varac.7": {
+   "desc": "Nwell overlapping Var_channel must not overlap P+ diff"
+  },
+  "varac.8": {
+   "value": 0.255,
+   "unit": "um",
+   "desc": "Min enclosure of Var_channel by hvtp"
+  },
+  "photo.1": {
+   "desc": "Rules dnwell.3 and nwell.5 are exempted for photoDiode"
+  },
+  "photo.2": {
+   "value": 3.0,
+   "unit": "um",
+   "desc": "Min/Max width of photoDiode"
+  },
+  "photo.3": {
+   "value": 5.0,
+   "unit": "um",
+   "desc": "Min spacing between photoDiode"
+  },
+  "photo.4": {
+   "value": 5.3,
+   "unit": "um",
+   "desc": "Min spacing between photoDiode and deep nwell"
+  },
+  "photo.5": {
+   "desc": "photoDiode edges must be coincident with areaid.po"
+  },
+  "photo.6": {
+   "desc": "photoDiode must be enclosed by dnwell ring"
+  },
+  "photo.7": {
+   "desc": "photoDiode must be enclosed by p+ tap ring"
+  },
+  "photo.8": {
+   "value": 0.84,
+   "unit": "um",
+   "desc": "Min/Max width of nwell inside photoDiode"
+  },
+  "photo.9": {
+   "value": 1.08,
+   "unit": "um",
+   "desc": "Min/Max enclosure of nwell by photoDiode"
+  },
+  "photo.10": {
+   "value": 0.41,
+   "unit": "um",
+   "desc": "Min/Max width of tap inside photoDiode"
+  },
+  "photo.11": {
+   "value": 0.215,
+   "unit": "um",
+   "desc": "Min/Max enclosure of tap by nwell inside photoDiode"
+  },
+  "npc.1": {
+   "value": 0.27,
+   "unit": "um",
+   "desc": "Min width of NPC"
+  },
+  "npc.2": {
+   "value": 0.27,
+   "unit": "um",
+   "desc": "Min spacing of NPC to NPC"
+  },
+  "npc.3": {
+   "desc": "Manual merge if less than minimum"
+  },
+  "npc.4": {
+   "value": 0.09,
+   "unit": "um",
+   "desc": "Spacing (no overlap) of NPC to Gate"
+  },
+  "npc.5": {
+   "value": 0.095,
+   "unit": "um",
+   "desc": "Max enclosure of poly overlapping slotted_licon by npcm (merge between adjacent short edges of the slotted_licons if space < min)"
+  },
+  "n/psd.1": {
+   "value": 0.38,
+   "unit": "um",
+   "flags": "P",
+   "desc": "Width of nsdm(psdm)"
+  },
+  "n/psd.2": {
+   "value": 0.38,
+   "unit": "um",
+   "flags": "P",
+   "desc": "Spacing of nsdm(psdm) to nsdm(psdm)"
+  },
+  "n/psd.3": {
+   "desc": "Manual merge if less than minimum"
+  },
+  "n/psd.5a": {
+   "value": 0.125,
+   "unit": "um",
+   "desc": "Enclosure of diff by nsdm(psdm), except for butting edge"
+  },
+  "n/psd.5b": {
+   "value": 0.125,
+   "unit": "um",
+   "flags": "P",
+   "desc": "Enclosure of tap by nsdm(psdm), except for butting edge"
+  },
+  "n/psd.6": {
+   "value": 0.0,
+   "unit": "um",
+   "desc": "Enclosure of diff/tap butting edge by nsdm (psdm)"
+  },
+  "n/psd.7": {
+   "value": 0.13,
+   "unit": "um",
+   "desc": "Spacing of NSDM/PSDM to opposite implant diff or tap (for non-abutting diff/tap edges)"
+  },
+  "n/psd.8": {
+   "flags": "DE",
+   "desc": "Nsdm and psdm cannot overlap diff/tap regions of opposite doping"
+  },
+  "n/psd.9": {
+   "flags": "DE",
+   "desc": "Diff and tap must be enclosed by their corresponding implant layers. Rule exempted for diff inside “advSeal_6um* OR cuPillarAdvSeal_6um*” pcell for SKY130P*/SP8P*/SKY130DI-5R-CSMC flows diff rings around the die at min total L>1000 um and W=0.3 um gated_npn areaid.zer."
+  },
+  "n/psd.10a": {
+   "value": 0.265,
+   "unit": "um^2",
+   "desc": "Min area of Nsdm"
+  },
+  "n/psd.10b": {
+   "value": 0.255,
+   "unit": "um^2",
+   "desc": "Min area of Psdm"
+  },
+  "n/psd.11": {
+   "value": 0.265,
+   "unit": "um^2",
+   "desc": "Min area of n/psdmHoles"
+  },
+  "licon.1": {
+   "value": 0.17,
+   "unit": "um",
+   "desc": "Min and max L and W of licon (exempt licons inside prec_resistor)"
+  },
+  "licon.1b": {
+   "value": 0.19,
+   "unit": "um",
+   "desc": "Min and max width of licon inside prec_resistor"
+  },
+  "licon.1c": {
+   "value": 2.0,
+   "unit": "um",
+   "desc": "Min and max length of licon inside prec_resistor"
+  },
+  "licon.2": {
+   "value": 0.17,
+   "unit": "um",
+   "flags": "P",
+   "desc": "Spacing of licon to licon"
+  },
+  "licon.2b": {
+   "value": 0.35,
+   "unit": "um",
+   "desc": "Min spacing between two slotted_licon (when the both the edges are 0.19um in length)"
+  },
+  "licon.2c": {
+   "value": 0.51,
+   "unit": "um",
+   "desc": "Min spacing between two slotted_licon (except for rule licon.2b)"
+  },
+  "licon.2d": {
+   "value": 0.51,
+   "unit": "um",
+   "desc": "Min spacing between a slotted_licon and 0.17um square licon"
+  },
+  "licon.3": {
+   "value": "0.170 *L",
+   "desc": "Only min. square licons are allowed except die seal ring where licons are (licon CD)*L"
+  },
+  "licon.4": {
+   "desc": "Licon1 must overlap li1 and (poly or diff or tap)"
+  },
+  "licon.5a": {
+   "value": 0.04,
+   "unit": "um",
+   "flags": "P",
+   "desc": "Enclosure of licon by diff"
+  },
+  "licon.5b": {
+   "value": 0.06,
+   "unit": "um",
+   "flags": "P",
+   "desc": "Min space between tap_licon and diff-abutting tap edge"
+  },
+  "licon.5c": {
+   "value": 0.06,
+   "unit": "um",
+   "flags": "P",
+   "desc": "Enclosure of licon by diff on one of two adjacent sides"
+  },
+  "licon.6": {
+   "flags": "P",
+   "desc": "Licon cannot straddle tap"
+  },
+  "licon.7": {
+   "value": 0.12,
+   "unit": "um",
+   "flags": "P",
+   "desc": "Enclosure of licon by one of two adjacent edges of isolated tap"
+  },
+  "licon.8": {
+   "value": 0.05,
+   "unit": "um",
+   "flags": "P",
+   "desc": "Enclosure of poly_licon by poly"
+  },
+  "licon.8a": {
+   "value": 0.08,
+   "unit": "um",
+   "flags": "P",
+   "desc": "Enclosure of poly_licon by poly on one of two adjacent sides"
+  },
+  "licon.9": {
+   "value": 0.11,
+   "unit": "um",
+   "flags": "P",
+   "desc": "Spacing, no overlap, between poly_licon and psdm; In SKY130DIA/SKY130TMA/SKY130PIR-10 flows, the rule is checked only between (poly_licon outside rpm) and psdm"
+  },
+  "licon.10": {
+   "value": 0.25,
+   "unit": "um",
+   "flags": "P",
+   "desc": "Spacing of licon on (tap AND (nwell NOT hvi)) to Var_channel"
+  },
+  "licon.11": {
+   "value": 0.055,
+   "unit": "um",
+   "flags": "P",
+   "desc": "Spacing of licon on diff or tap to poly on diff (except for all FETs inside areaid.sc and except s8spf-10r flow for 0.5um phv inside cell names “s8fs_gwdlvx4”, “s8fs_gwdlvx8”, “s8fs_hvrsw_x4”, “s8fs_hvrsw8”, “s8fs_hvrsw264”, and “s8fs_hvrsw520” and for 0.15um nshort inside cell names “s8fs_rdecdrv”, “s8fs_rdec8”, “s8fs_rdec32”, “s8fs_rdec264”, “s8fs_rdec520”)"
+  },
+  "licon.11a": {
+   "value": 0.05,
+   "unit": "um",
+   "flags": "P",
+   "desc": "Spacing of licon on diff or tap to poly on diff (for all FETs inside areaid.sc except 0.15um phighvt)"
+  },
+  "licon.11b": {
+   "value": 0.05,
+   "unit": "um",
+   "flags": "P",
+   "desc": "Spacing of licon on diff or tap to poly on diff (for 0.15um phighvt inside areaid.sc)"
+  },
+  "licon.11c": {
+   "value": 0.04,
+   "unit": "um",
+   "flags": "P",
+   "desc": "Spacing of licon on diff or tap to poly on diff (for 0.5um phv inside cell names “s8fs_gwdlvx4”, “s8fs_gwdlvx8”, “s8fs_hvrsw_x4”, “s8fs_hvrsw8”, “s8fs_hvrsw264”, and “s8fs_hvrsw520”)"
+  },
+  "licon.11d": {
+   "value": 0.045,
+   "unit": "um",
+   "flags": "P",
+   "desc": "Spacing of licon on diff or tap to poly on diff (for 0.15um nshort inside cell names “s8fs_rdecdrv”, “s8fs_rdec8”, “s8fs_rdec32”, “s8fs_rdec264”, “s8fs_rdec520”)"
+  },
+  "licon.12": {
+   "value": 5.7,
+   "unit": "um",
+   "flags": "NC",
+   "desc": "Max SD width without licon"
+  },
+  "licon.13": {
+   "value": 0.09,
+   "unit": "um",
+   "flags": "P",
+   "desc": "Spacing (no overlap) of NPC to licon on diff or tap"
+  },
+  "licon.14": {
+   "value": 0.19,
+   "unit": "um",
+   "flags": "P",
+   "desc": "Spacing of poly_licon to diff or tap"
+  },
+  "licon.15": {
+   "value": 0.1,
+   "unit": "um",
+   "flags": "P",
+   "desc": "poly_licon must be enclosed by npc by…"
+  },
+  "licon.16": {
+   "flags": "P",
+   "desc": "Every source_diff and every tap must enclose at least one licon1, including the diff/tap straddling areaid:ce. Rule exempted inside UHVI."
+  },
+  "licon.17": {
+   "desc": "Licons may not overlap both poly and (diff or tap)"
+  },
+  "licon.18": {
+   "desc": "Npc must enclose poly_licon"
+  },
+  "licon.19": {
+   "flags": "P",
+   "desc": "poly of the HV varactor must not interact with licon"
+  },
+  "li.1": {
+   "value": 0.17,
+   "unit": "um",
+   "flags": "P",
+   "desc": "Width of LI (except for li.1a)"
+  },
+  "li.1a": {
+   "value": 0.14,
+   "unit": "um",
+   "flags": "P",
+   "desc": "Width of LI inside of cells with name s8rf2_xcmvpp_hd5_*"
+  },
+  "li.2": {
+   "value": 10.0,
+   "unit": "um",
+   "flags": "NC",
+   "desc": "Max ratio of length to width of LI without licon or mcon"
+  },
+  "li.3": {
+   "value": 0.17,
+   "unit": "um",
+   "flags": "P",
+   "desc": "Spacing of LI to LI (except for li.3a)"
+  },
+  "li.3a": {
+   "value": 0.14,
+   "unit": "um",
+   "flags": "P",
+   "desc": "Spacing of LI to LI inside cells with names s8rf2_xcmvpp_hd5_*"
+  },
+  "li.5": {
+   "value": 0.08,
+   "unit": "um",
+   "flags": "P",
+   "desc": "Enclosure of licon by one of two adjacent LI sides"
+  },
+  "li.6": {
+   "value": 0.0561,
+   "unit": "um^2",
+   "flags": "P",
+   "desc": "Min area of LI"
+  },
+  "li.7": {
+   "value": 0.29,
+   "unit": "um",
+   "desc": "Min LI resistor width (rule exempted within areaid.ed; Inside areaid.ed, min width of the li resistor is determined by rule li.1)"
+  },
+  "ct.1": {
+   "value": 0.17,
+   "unit": "um",
+   "flags": "DNF",
+   "desc": "Min and max L and W of mcon"
+  },
+  "ct.2": {
+   "value": 0.19,
+   "unit": "um",
+   "flags": "DNF",
+   "desc": "Spacing of mcon to mcon"
+  },
+  "ct.3": {
+   "value": "0.170*L",
+   "desc": "Only min. square mcons are allowed except die seal ring where mcons are…"
+  },
+  "ct.4": {
+   "value": 0.0,
+   "unit": "um",
+   "flags": "P",
+   "desc": "Mcon must be enclosed by LI by at least …"
+  },
+  "ct.irdrop.1": {
+   "value": 0.2,
+   "unit": "um",
+   "flags": "CU IR",
+   "desc": "For 1 <= n <= 10 contacts on the same connector, mcon area pre- and post- Cu conversion must differ by no more than…"
+  },
+  "ct.irdrop.2": {
+   "value": 0.3,
+   "unit": "um",
+   "flags": "CU IR",
+   "desc": "For 11 <= n <= 100 contacts on the same connector, mcon area pre- and post- Cu conversion must differ by no more than…"
+  },
+  "ct.irdrop.3": {
+   "value": 0.7,
+   "unit": "um",
+   "flags": "CU IR",
+   "desc": "For n > 100 contacts on the same connector, mcon area pre- and post- Cu conversion must differ by no more than…"
+  },
+  "capm.1": {
+   "desc": "Min width of capm"
+  },
+  "capm.2a": {
+   "desc": "Min spacing of capm to capm"
+  },
+  "capm.2b": {
+   "desc": "Minimum spacing of capacitor bottom_plate to bottom plate"
+  },
+  "capm.3": {
+   "desc": "Minimum enclosure of capm (top_plate) by met2"
+  },
+  "capm.4": {
+   "desc": "Min enclosure of via2 by capm"
+  },
+  "capm.5": {
+   "desc": "Min spacing between capm and via2"
+  },
+  "capm.6": {
+   "desc": "Maximum Aspect Ratio (Length/Width)"
+  },
+  "capm.7": {
+   "desc": "Only rectangular capacitors are allowed"
+  },
+  "capm.8": {
+   "desc": "Min space, no overlap, between via and capm"
+  },
+  "capm.10": {
+   "flags": "TC",
+   "desc": "capm must not straddle nwell, diff, tap, poly, li1 and met1 (Rule exempted for capm overlapping capm_2t.dg)"
+  },
+  "capm.11": {
+   "desc": "Min spacing between capm to (met2 not overlapping capm)"
+  },
+  "capm.12": {
+   "desc": "Max area of capm (um^2)"
+  },
+  "vpp.1": {
+   "value": 1.43,
+   "unit": "um",
+   "desc": "Min width of capacitor:dg"
+  },
+  "vpp.1b": {
+   "value": 11.35,
+   "unit": "um",
+   "desc": "Max width of capacitor:dg; Rule not applicable for vpp_with_Met3Shield and vpp_with_LiShield and vpp_over_MOSCAP and vpp_with_Met5 and vpp_with_noLi"
+  },
+  "vpp.1c": {
+   "value": 3.88,
+   "unit": "um",
+   "desc": "Min/Max width of cell name “s8rf_xcmvpp1p8x1p8_m3shield “"
+  },
+  "vpp.3": {
+   "desc": "capacitor:dg must not overlap (tap or diff or poly); (one exception: Poly is allowed to overlap vpp_with_Met3Shield and vpp_with_Met5PolyShield); (not applicable for vpp_over_Moscap or “s8rf2_xcmvppx4_2xnhvnative10x4” or vpp_with_LiShield)"
+  },
+  "vpp.4": {
+   "desc": "capacitor:dg must not straddle (nwell or dnwell)"
+  },
+  "vpp.5": {
+   "value": 1.5,
+   "unit": "um",
+   "desc": "Min spacing between (capacitor:dg edge and (poly or li1 or met1 or met2)) to (poly or li1 or met1 or met2) on separate nets (Exempt area of the error shape less than 2.25 µm² and run length less than 2.0um); Rule not applicable for vpp_with_Met3Shield and vpp_with_LiShield and vpp_over_MOSCAP and vpp_with_Met5 and vpp_with_noLi"
+  },
+  "vpp.5a": {
+   "value": 0.25,
+   "desc": "Max pattern density of met3.dg over capacitor.dg (not applicable for vpp_with_Met3Shield and vpp_with_LiShield and vpp_over_MOSCAP and vpp_with_Met5)"
+  },
+  "vpp.5b": {
+   "value": 0.3,
+   "desc": "Max pattern density of met4.dg over capacitor.dg (not applicable for vpp_with_Met3Shield and vpp_with_Met5 and vpp_over_MOSCAP)"
+  },
+  "vpp.5c": {
+   "value": 0.4,
+   "desc": "Max pattern density of met5.dg over capacitor.dg (not applicable for vpp_with_Met3Shield and vpp_with_Met5 and vpp_over_MOSCAP and vpp_with_noLi); (one exception: rules does apply to cell “s8rf2_xcmvpp11p5x11p7_m1m4” and “s8rf2_xcmvpp_hd5_atlas*”)"
+  },
+  "vpp.8": {
+   "value": 1.5,
+   "unit": "um",
+   "desc": "Min enclosure of capacitor:dg by nwell"
+  },
+  "vpp.9": {
+   "value": 1.5,
+   "unit": "um",
+   "desc": "Min spacing of capacitor:dg to nwell (not applicable for vpp_over_MOSCAP)"
+  },
+  "vpp.10": {
+   "desc": "vpp capacitors must not overlap; Rule checks for capacitor.dg overlapping more than one pwell pin"
+  },
+  "vpp.11": {
+   "value": 0.87,
+   "desc": "Min pattern density of (poly and diff) over capacitor.dg; (vpp_over_Moscap only)"
+  },
+  "vpp.12a": {
+   "value": 9.0,
+   "unit": "um",
+   "desc": "Number of met4 shapes inside capacitor.dg of cell “s8rf2_xcmvpp8p6x7p9_m3_lim5shield” must overlap with size 2.01 x 2.01 (no other met4 shapes allowed)"
+  },
+  "vpp.12b": {
+   "value": 16.0,
+   "unit": "um",
+   "desc": "Number of met4 shapes inside capacitor.dg of cell “s8rf2_xcmvpp11p5x11p7_m3_lim5shield” must overlap with size 2.01 x 2.01 (no other met4 shapes allowed)"
+  },
+  "vpp.12c": {
+   "value": 4.0,
+   "unit": "um",
+   "desc": "Number of met4 shapes inside capacitor.dg of cell “s8rf2_xcmvpp4p4x4p6_m3_lim5shield” must overlap with size 1.5 x 1.5 (no other met4 shapes allowed)"
+  },
+  "vpp.13": {
+   "value": 0.16,
+   "unit": "um",
+   "flags": "CU",
+   "desc": "Min space of met1 to met1inside VPP capacitor"
+  },
+  "vpp.14": {
+   "value": 0.16,
+   "unit": "um",
+   "flags": "CU",
+   "desc": "Min space of met2 to met2 inside VPP capacitor"
+  },
+  "m1": {
+   "flags": "RC",
+   "desc": "Algorithm should flag errors, for met1, if ANY of the following is true: An entire 700x700 window is covered by cmm1 waffleDrop, and metX PD < 70% for same window. 80-100% of 700x700 window is covered by cmm1 waffleDrop, and metX PD < 65% for same window. 60-80% of 700x700 window is covered by cmm1 waffleDrop, and metX PD < 60% for same window. 50-60% of 700x700 window is covered by cmm1 waffleDrop, and metX PD < 50% for same window. 40-50% of 700x700 window is covered by cmm1 waffleDrop, and metX PD < 40% for same window. 30-40% of 700x700 window is covered by cmm1 waffleDrop, and metX PD < 30% for same window. Exclude cells whose area is below 40Kum2. NOTE: Required for IP, Recommended for Chip-level."
+  },
+  "m1.1": {
+   "value": 0.14,
+   "unit": "um",
+   "desc": "Width of metal1"
+  },
+  "m1.2": {
+   "value": 0.14,
+   "unit": "um",
+   "desc": "Spacing of metal1 to metal1"
+  },
+  "m1.3a": {
+   "value": 0.28,
+   "unit": "um",
+   "desc": "Min. spacing of features attached to or extending from huge_met1 for a distance of up to 0.280 µm to metal1 (rule not checked over non-huge met1 features)"
+  },
+  "m1.3b": {
+   "value": 0.28,
+   "unit": "um",
+   "desc": "Min. spacing of huge_met1 to metal1 excluding features checked by m1.3a"
+  },
+  "m1.4": {
+   "value": 0.03,
+   "unit": "um",
+   "flags": "P",
+   "desc": "Mcon must be enclosed by Met1 by at least …(Rule exempted for cell names documented in rule m1.4a)"
+  },
+  "m1.4a": {
+   "value": 0.005,
+   "unit": "um",
+   "flags": "P",
+   "desc": "Mcon must be enclosed by Met1 by at least (for cell names “s8cell_ee_plus_sseln_a”, “s8cell_ee_plus_sseln_b”, “s8cell_ee_plus_sselp_a”, “s8cell_ee_plus_sselp_b”, “s8fpls_pl8”, and “s8fs_cmux4_fm”)"
+  },
+  "m1.5": {
+   "value": 0.06,
+   "unit": "um",
+   "flags": "P AL",
+   "desc": "Mcon must be enclosed by Met1 on one of two adjacent sides by at least …"
+  },
+  "m1.6": {
+   "value": 0.083,
+   "unit": "um^2",
+   "desc": "Min metal 1 area"
+  },
+  "m1.7": {
+   "value": 0.14,
+   "unit": "um^2",
+   "desc": "Min area of metal1 holes"
+  },
+  "m1.pd.1": {
+   "value": 0.7,
+   "flags": "RR AL",
+   "desc": "Min MM1_oxide_Pattern_density"
+  },
+  "m1.pd.2a": {
+   "value": 700.0,
+   "unit": "um",
+   "flags": "A AL",
+   "desc": "Rule m1.pd.1 has to be checked by dividing the chip into square regions of width and length equal to …"
+  },
+  "m1.pd.2b": {
+   "value": 70.0,
+   "flags": "A AL",
+   "desc": "Rule m1.pd.1 has to be checked by dividing the chip into steps of …"
+  },
+  "m1.11": {
+   "value": 4.0,
+   "unit": "um",
+   "flags": "CU NC",
+   "desc": "Max width of metal1after slotting"
+  },
+  "m1.12": {
+   "value": 3.2,
+   "flags": "CU",
+   "desc": "Add slots and remove vias and contacts if met1 wider than….."
+  },
+  "m1.13": {
+   "value": 0.77,
+   "flags": "CU",
+   "desc": "Max pattern density (PD) of met1"
+  },
+  "m1.14": {
+   "value": 50.0,
+   "unit": "um",
+   "flags": "CU",
+   "desc": "Met1 PD window size"
+  },
+  "m1.14a": {
+   "value": 25.0,
+   "unit": "um",
+   "flags": "CU",
+   "desc": "Met1 PD window step"
+  },
+  "m1.15": {
+   "value": 0.03,
+   "unit": "um",
+   "flags": "CU",
+   "desc": "Mcon must be enclosed by met1 on one of two adjacent sides by at least …"
+  },
+  "via.1a": {
+   "value": 0.15,
+   "unit": "um",
+   "flags": "AL",
+   "desc": "Min and max L and W of via outside areaid.mt"
+  },
+  "via.1b": {
+   "flags": "AL",
+   "desc": "Three sizes of square Vias allowed inside areaid:mt: 0.150um, 0.230um and 0.280um"
+  },
+  "via.2": {
+   "value": 0.17,
+   "unit": "um",
+   "flags": "AL",
+   "desc": "Spacing of via to via"
+  },
+  "via.3": {
+   "value": "0.2*L",
+   "desc": "Only min. square vias are allowed except die seal ring where vias are (Via CD)*L"
+  },
+  "via.4a": {
+   "value": 0.055,
+   "unit": "um",
+   "desc": "0.150 µm Via must be enclosed by Met1 by at least …"
+  },
+  "via.4b": {
+   "value": 0.03,
+   "unit": "um",
+   "flags": "AL",
+   "desc": "Inside areaid.mt, 0.230 µm Via must be enclosed by met1 by atleast"
+  },
+  "via.4c": {
+   "value": 0.0,
+   "unit": "um",
+   "flags": "AL",
+   "desc": "Inside areaid.mt, 0.280 µm Via must be enclosed by met1 by atleast"
+  },
+  "via.5a": {
+   "value": 0.085,
+   "unit": "um",
+   "desc": "0.150 µm Via must be enclosed by Met1 on one of two adjacent sides by at least …"
+  },
+  "via.5b": {
+   "value": 0.06,
+   "unit": "um",
+   "flags": "AL",
+   "desc": "Inside areaid.mt, 0.230 µm Via must be enclosed by met1 on one of two adjacent sides by at least …"
+  },
+  "via.5c": {
+   "value": 0.0,
+   "unit": "um",
+   "flags": "AL",
+   "desc": "Inside areaid.mt, 0.280 µm Via must be enclosed by met1 on one of two adjacent sides by at least …"
+  },
+  "via.11": {
+   "value": 0.18,
+   "unit": "um",
+   "flags": "CU",
+   "desc": "Min and max L and W of via outside areaid.mt"
+  },
+  "via.12": {
+   "value": 0.13,
+   "unit": "um",
+   "flags": "CU",
+   "desc": "Min spacing between vias"
+  },
+  "via.13": {
+   "value": 0.35,
+   "unit": "um",
+   "flags": "CU",
+   "desc": "Max of 5 vias within …"
+  },
+  "via.14": {
+   "value": 0.04,
+   "unit": "um",
+   "flags": "CU",
+   "desc": "0.180 µm Via must be enclosed by parallel edges of Met1 by at least …"
+  },
+  "via.irdrop.1": {
+   "value": 0.0,
+   "unit": "um",
+   "flags": "CU IR",
+   "desc": "For 1 <= n <= 2 vias on the same connector, mcon area pre- and post- Cu conversion must differ by no more than…"
+  },
+  "via.irdrop.2": {
+   "value": 0.6,
+   "unit": "um",
+   "flags": "CU IR",
+   "desc": "For 3 <= n <= 15 vias on the same connector, mcon area pre- and post- Cu conversion must differ by no more than…"
+  },
+  "via.irdrop.3": {
+   "value": 0.8,
+   "unit": "um",
+   "flags": "CU IR",
+   "desc": "For 16 <= n <= 30 vias on the same connector, mcon area pre- and post- Cu conversion must differ by no more than…"
+  },
+  "via.irdrop.4": {
+   "value": 0.9,
+   "unit": "um",
+   "flags": "CU IR",
+   "desc": "For n > 30 vias on the same connector, mcon area pre- and post- Cu conversion must differ by no more than…"
+  },
+  "via.14a": {
+   "value": 0.037,
+   "unit": "deg um",
+   "flags": "CU",
+   "desc": "0.180 µm Via must be enclosed by 45 deg edges of Met1 by at least …"
+  },
+  "m2": {
+   "flags": "RC",
+   "desc": "Algorithm should flag errors, for met2, if ANY of the following is true: An entire 700x700 window is covered by cmm2 waffleDrop, and metX PD < 70% for same window. 80-100% of 700x700 window is covered by cmm2 waffleDrop, and metX PD < 65% for same window. 60-80% of 700x700 window is covered by cmm2 waffleDrop, and metX PD < 60% for same window. 50-60% of 700x700 window is covered by cmm2 waffleDrop, and metX PD < 50% for same window. 40-50% of 700x700 window is covered by cmm2 waffleDrop, and metX PD < 40% for same window. 30-40% of 700x700 window is covered by cmm2 waffleDrop, and metX PD < 30% for same window. Exclude cells whose area is below 40Kum2. Required for IP, Recommended for Chip-level."
+  },
+  "m2.1": {
+   "value": 0.14,
+   "unit": "um",
+   "desc": "Width of metal 2"
+  },
+  "m2.2": {
+   "value": 0.14,
+   "unit": "um",
+   "desc": "Spacing of metal 2 to metal 2"
+  },
+  "m2.3a": {
+   "value": 0.28,
+   "unit": "um",
+   "desc": "Min. spacing of features attached to or extending from huge_met2 for a distance of up to 0.280 µm to metal2 (rule not checked over non-huge met2 features)"
+  },
+  "m2.3b": {
+   "value": 0.28,
+   "unit": "um",
+   "desc": "Min. spacing of huge_met2 to metal2 excluding features checked by m2.3a"
+  },
+  "m2.3c": {
+   "value": 0.145,
+   "unit": "um",
+   "flags": "RR",
+   "desc": "Min spacing between floating_met2 with AR_met2_A >= 0.05 and AR_met2_B =< 0.032, outside areaid:sc must be greater than"
+  },
+  "m2.4": {
+   "value": 0.055,
+   "unit": "um",
+   "flags": "P AL",
+   "desc": "Via must be enclosed by Met2 by at least …"
+  },
+  "m2.5": {
+   "value": 0.085,
+   "unit": "um",
+   "flags": "AL",
+   "desc": "Via must be enclosed by Met2 on one of two adjacent sides by at least …"
+  },
+  "m2.6": {
+   "value": 0.0676,
+   "unit": "um^2",
+   "desc": "Min metal2 area"
+  },
+  "m2.7": {
+   "value": 0.14,
+   "unit": "um^2",
+   "desc": "Min area of metal2 holes"
+  },
+  "m2.pd.1": {
+   "value": 0.7,
+   "flags": "RR",
+   "desc": "Min MM2_oxide_Pattern_density"
+  },
+  "m2.pd.2a": {
+   "value": 700.0,
+   "unit": "um",
+   "flags": "A",
+   "desc": "Rule m2.pd.1 has to be checked by dividing the chip into square regions of width and length equal to …"
+  },
+  "m2.pd.2b": {
+   "value": 70.0,
+   "flags": "A",
+   "desc": "Rule m2.pd.1 has to be checked by dividing the chip into steps of …"
+  },
+  "m2.11": {
+   "value": 4.0,
+   "unit": "um",
+   "flags": "CU",
+   "desc": "Max width of metal2"
+  },
+  "m2.12": {
+   "value": 3.2,
+   "flags": "CU",
+   "desc": "Add slots and remove vias and contacts if met2 wider than….."
+  },
+  "m2.13": {
+   "value": 0.77,
+   "flags": "CU",
+   "desc": "Max pattern density (PD) of metal2"
+  },
+  "m2.14": {
+   "value": 50.0,
+   "unit": "um",
+   "flags": "CU",
+   "desc": "Met2 PD window size"
+  },
+  "m2.14a": {
+   "value": 25.0,
+   "unit": "um",
+   "flags": "CU",
+   "desc": "Met2 PD window step"
+  },
+  "m2.15": {
+   "value": 0.04,
+   "unit": "um",
+   "flags": "CU",
+   "desc": "Via must be enclosed by met2 by at least…"
+  },
+  "via2.X.1": {
+   "desc": "Via2 connects met2 to met3 in the SKY130T*/SKY130P*/SP8Q/SP8P* flow and met2/capm to met3 in the SKY130DI* flow."
+  },
+  "via2.1a": {
+   "value": 0.2,
+   "unit": "um",
+   "flags": "AL",
+   "desc": "Min and max L and W of via2 (except for rule via2.1b/1c/1d/1e/1f)"
+  },
+  "via2.1b": {
+   "flags": "AL",
+   "desc": "Three sizes of square Vias allowed inside areaid:mt: 0.280um, 1.2 um and 1.5 um"
+  },
+  "via2.1c": {
+   "flags": "AL",
+   "desc": "Two sizes of square Vias allowed inside areaid:mt: 1.2 um and 1.5 um"
+  },
+  "via2.1d": {
+   "flags": "AL",
+   "desc": "Four sizes of square Vias allowed inside areaid:mt: 0.2um, 0.280um, 1.2 um and 1.5 um"
+  },
+  "via2.1e": {
+   "flags": "AL",
+   "desc": "Three sizes of square Vias allowed inside areaid:mt: 0.8um, 1.2 um and 1.5 um"
+  },
+  "via2.1f": {
+   "flags": "AL",
+   "desc": "Two sizes of square Vias allowed outside areaid:mt: 0.8um and 1.2 um"
+  },
+  "via2.2": {
+   "value": 0.2,
+   "unit": "um",
+   "flags": "AL",
+   "desc": "Spacing of via2 to via2"
+  },
+  "via2.3": {
+   "value": "0.2*L",
+   "flags": "AL",
+   "desc": "Only min. square via2s are allowed except die seal ring where via2s are (Via2 CD)*L"
+  },
+  "via2.4": {
+   "value": 0.04,
+   "unit": "um",
+   "flags": "AL",
+   "desc": "Via2 must be enclosed by Met2 by at least …"
+  },
+  "via2.4a": {
+   "value": 0.14,
+   "unit": "um",
+   "desc": "Inside areaid.mt, 1.5 µm Via2 must be enclosed by met2 by atleast"
+  },
+  "via2.5": {
+   "value": 0.085,
+   "unit": "um",
+   "flags": "AL",
+   "desc": "Via2 must be enclosed by Met2 on one of two adjacent sides by at least …"
+  },
+  "via2.11": {
+   "value": 0.21,
+   "unit": "um",
+   "flags": "CU",
+   "desc": "Min and max L and W of via2"
+  },
+  "via2.12": {
+   "value": 0.18,
+   "unit": "um",
+   "flags": "CU",
+   "desc": "Min spacing between via2’s"
+  },
+  "via2.13": {
+   "value": 0.2,
+   "unit": "um",
+   "flags": "CU",
+   "desc": "Min spacing between via2 rows"
+  },
+  "via2.14": {
+   "value": 0.035,
+   "unit": "um",
+   "flags": "CU",
+   "desc": "Via2 must be enclosed by met2 by atleast"
+  },
+  "via2.irdrop.1": {
+   "value": 0.0,
+   "unit": "um",
+   "flags": "CU IR",
+   "desc": "For 1 <= n <= 2 via2’s on the same connector, mcon area pre- and post- Cu conversion must differ by no more than…"
+  },
+  "via2.irdrop.2": {
+   "value": 0.6,
+   "unit": "um",
+   "flags": "CU IR",
+   "desc": "For 3 <= n <= 4 via2’s on the same connector, mcon area pre- and post- Cu conversion must differ by no more than…"
+  },
+  "via2.irdrop.3": {
+   "value": 0.79,
+   "unit": "um",
+   "flags": "CU IR",
+   "desc": "For 5 <= n <= 30 via2’s on the same connector, mcon area pre- and post- Cu conversion must differ by no more than…"
+  },
+  "via2.irdrop.4": {
+   "value": 0.9,
+   "unit": "um",
+   "flags": "CU IR",
+   "desc": "For n > 30 via2’s on the same connector, mcon area pre- and post- Cu conversion must differ by no more than…"
+  },
+  "m3": {
+   "flags": "RC",
+   "desc": "Algorithm should flag errors, for met3, if ANY of the following is true: An entire 700x700 window is covered by cmm3 waffleDrop, and metX PD < 70% for same window. 80-100% of 700x700 window is covered by cmm3 waffleDrop, and metX PD < 65% for same window. 60-80% of 700x700 window is covered by cmm3 waffleDrop, and metX PD < 60% for same window. 50-60% of 700x700 window is covered by cmm3 waffleDrop, and metX PD < 50% for same window. 40-50% of 700x700 window is covered by cmm3 waffleDrop, and metX PD < 40% for same window. 30-40% of 700x700 window is covered by cmm3 waffleDrop, and metX PD < 30% for same window. Exclude cells whose area is below 40Kum2. NOTE: Required for IP, Recommended for Chip-level."
+  },
+  "m3.1": {
+   "value": 0.3,
+   "unit": "um",
+   "desc": "Width of metal 3"
+  },
+  "m3.2": {
+   "value": 0.3,
+   "unit": "um",
+   "desc": "Spacing of metal 3 to metal 3"
+  },
+  "m3.3a": {
+   "desc": "Min. spacing of features attached to or extending from huge_met3 for a distance of up to 0.480 um to metal3 (rule not checked over non-huge met3 features)"
+  },
+  "m3.3b": {
+   "desc": "Min. spacing of huge_met3 to metal3 excluding features checked by m3.3a"
+  },
+  "m3.3c": {
+   "value": 0.4,
+   "unit": "um",
+   "desc": "Min. spacing of features attached to or extending from huge_met3 for a distance of up to 0.400 µm to metal3 (rule not checked over non-huge met3 features)"
+  },
+  "m3.3d": {
+   "value": 0.4,
+   "unit": "um",
+   "desc": "Min. spacing of huge_met3 to metal3 excluding features checked by m3.3a"
+  },
+  "m3.4": {
+   "value": 0.065,
+   "unit": "um",
+   "flags": "AL",
+   "desc": "Via2 must be enclosed by Met3 by at least …"
+  },
+  "m3.5": {
+   "desc": "Via2 must be enclosed by Met3 on one of two adjacent sides by at least …"
+  },
+  "m3.5a": {
+   "desc": "Via2 must be enclosed by Met3 on all sides by at least …(Rule not checked on a layout when it satisfies both rules m3.4 and m3.5)"
+  },
+  "m3.6": {
+   "value": 0.24,
+   "unit": "um^2",
+   "desc": "Min area of metal3"
+  },
+  "m3.7": {
+   "value": 0.2,
+   "unit": "um^2",
+   "flags": "CU",
+   "desc": "Min area of metal3 holes"
+  },
+  "m3.pd.1": {
+   "value": 0.7,
+   "flags": "RR",
+   "desc": "Min MM3_oxide_Pattern_density"
+  },
+  "m3.pd.2a": {
+   "value": 700.0,
+   "unit": "um",
+   "flags": "A",
+   "desc": "Rule m3.pd.1 has to be checked by dividing the chip into square regions of width and length equal to …"
+  },
+  "m3.pd.2b": {
+   "value": 70.0,
+   "flags": "A",
+   "desc": "Rule m3.pd.1 has to be checked by dividing the chip into steps of …"
+  },
+  "m3.11": {
+   "value": 4.0,
+   "unit": "um",
+   "flags": "CU",
+   "desc": "Max width of metal3"
+  },
+  "m3.12": {
+   "value": 3.2,
+   "flags": "CU",
+   "desc": "Add slots and remove vias and contacts if wider than….."
+  },
+  "m3.13": {
+   "value": 0.77,
+   "flags": "CU",
+   "desc": "Max pattern density (PD) of metal3"
+  },
+  "m3.14": {
+   "value": 50.0,
+   "unit": "um",
+   "flags": "CU",
+   "desc": "Met3 PD window size"
+  },
+  "m3.14a": {
+   "value": 25.0,
+   "unit": "um",
+   "flags": "CU",
+   "desc": "Met3 PD window step"
+  },
+  "m3.15": {
+   "value": 0.06,
+   "unit": "um",
+   "flags": "CU",
+   "desc": "Via2 must be enclosed by met3 by at least…"
+  },
+  "via3.1": {
+   "value": 0.2,
+   "unit": "um",
+   "flags": "AL",
+   "desc": "Min and max L and W of via3 (except for rule via3.1a)"
+  },
+  "via3.1a": {
+   "flags": "AL",
+   "desc": "Two sizes of square via3 allowed inside areaid.mt: 0.200um and 0.800um"
+  },
+  "via3.2": {
+   "value": 0.2,
+   "unit": "um",
+   "flags": "AL",
+   "desc": "Spacing of via3 to via3"
+  },
+  "via3.3": {
+   "value": "0.2*L",
+   "desc": "Only min. square via3s are allowed except die seal ring where via3s are (Via3 CD)*L"
+  },
+  "via3.4": {
+   "value": 0.06,
+   "unit": "um",
+   "flags": "AL",
+   "desc": "Via3 must be enclosed by Met3 by at least …"
+  },
+  "via3.5": {
+   "value": 0.09,
+   "unit": "um",
+   "flags": "AL",
+   "desc": "Via3 must be enclosed by Met3 on one of two adjacent sides by at least …"
+  },
+  "via3.11": {
+   "value": 0.21,
+   "unit": "um",
+   "flags": "CU",
+   "desc": "Min and max L and W of via3"
+  },
+  "via3.12": {
+   "value": 0.18,
+   "unit": "um",
+   "flags": "CU",
+   "desc": "Min spacing between via2’s"
+  },
+  "via3.13": {
+   "value": 0.055,
+   "unit": "um",
+   "flags": "CU",
+   "desc": "Via3 must be enclosed by Met3 by at least …"
+  },
+  "via3.14": {
+   "value": 0.35,
+   "unit": "um",
+   "flags": "CU",
+   "desc": "Min spacing between via3 rows"
+  },
+  "via3.irdrop.1": {
+   "value": 0.0,
+   "unit": "um",
+   "flags": "CU IR",
+   "desc": "For 1 <= n <= 2 via3’s on the same connector, mcon area pre- and post- Cu conversion must differ by no more than…"
+  },
+  "via3.irdrop.2": {
+   "value": 0.6,
+   "unit": "um",
+   "flags": "CU IR",
+   "desc": "For 3 <= n <= 15 via3’s on the same connector, mcon area pre- and post- Cu conversion must differ by no more than…"
+  },
+  "via3.irdrop.3": {
+   "value": 0.8,
+   "unit": "um",
+   "flags": "CU IR",
+   "desc": "For 16 <= n <= 30 via3’s on the same connector, mcon area pre- and post- Cu conversion must differ by no more than…"
+  },
+  "via3.irdrop.4": {
+   "value": 0.9,
+   "unit": "um",
+   "flags": "CU IR",
+   "desc": "For n > 30 via3’s on the same connector, mcon area pre- and post- Cu conversion must differ by no more than…"
+  },
+  "nsm.1": {
+   "value": 3.0,
+   "unit": "um",
+   "desc": "Min. width of nsm"
+  },
+  "nsm.2": {
+   "value": 4.0,
+   "unit": "um",
+   "desc": "Min. spacing of nsm to nsm"
+  },
+  "nsm.3": {
+   "value": 1.0,
+   "unit": "um",
+   "flags": "AL",
+   "desc": "Min spacing, no overlap, between NSM_keepout to diff.dg, tap.dg, fom.dy, cfom.dg, cfom.mk, poly.dg, p1m.mk, li1.dg, cli1m.mk, metX.dg (X=1 to 5) and cmmX.mk (X=1 to 5). Exempt the following from the check: (a) cell name “nikon*” and (b) diff ring inside areaid.sl"
+  },
+  "nsm.3a": {
+   "value": 3.0,
+   "unit": "um",
+   "desc": "Min enclosure of diff.dg, tap.dg, fom.dy, cfom.dg, cfom.mk, poly.dg, p1m.mk, li1.dg, cli1m.mk, metX.dg (X=1 to 5) and cmmX.mk (X=1 to 5) by areaid.ft. Exempt the following from the check: (a) cell name “s8Fab_crntic*” (b) blankings in the frame (rule uses areaid.dt for exemption)"
+  },
+  "nsm.3b": {
+   "value": 3.0,
+   "unit": "um",
+   "desc": "Min spacing between areaid.dt to diff.dg, tap.dg, fom.dy, cfom.dg, cfom.mk, poly.dg, p1m.mk, li1.dg, cli1m.mk, metX.dg (X=1 to 5) and cmmX.mk (X=1 to 5). Exempt the following from the check: (a) blankings in the frame (rule uses areaid.dt for exemption)"
+  },
+  "indm.1": {
+   "desc": "Min width of top_indmMetal"
+  },
+  "indm.2": {
+   "desc": "Min spacing between two top_indmMetal"
+  },
+  "indm.3": {
+   "desc": "top_padVia must be enclosed by top_indmMetal by atleast"
+  },
+  "indm.4": {
+   "desc": "Min area of top_indmMetal"
+  },
+  "m4": {
+   "flags": "RC",
+   "desc": "Algorithm should flag errors, for met4, if ANY of the following is true: An entire 700x700 window is covered by cmm4 waffleDrop, and metX PD < 70% for same window. 80-100% of 700x700 window is covered by cmm4 waffleDrop, and metX PD < 65% for same window. 60-80% of 700x700 window is covered by cmm4 waffleDrop, and metX PD < 60% for same window. 50-60% of 700x700 window is covered by cmm4 waffleDrop, and metX PD < 50% for same window. 40-50% of 700x700 window is covered by cmm4 waffleDrop, and metX PD < 40% for same window. 30-40% of 700x700 window is covered by cmm4 waffleDrop, and metX PD < 30% for same window. Exclude cells whose area is below 40Kum2. Required for IP, Recommended for Chip-level."
+  },
+  "m4.1": {
+   "value": 0.3,
+   "unit": "um",
+   "desc": "Min width of met4"
+  },
+  "m4.2": {
+   "value": 0.3,
+   "unit": "um",
+   "desc": "Min spacing between two met4"
+  },
+  "m4.3": {
+   "value": 0.065,
+   "unit": "um",
+   "flags": "AL",
+   "desc": "via3 must be enclosed by met4 by atleast"
+  },
+  "m4.4": {
+   "desc": "Min area of met4 (rule exempted for probe pads which are exactly 1.42um by 1.42um)"
+  },
+  "m4.4a": {
+   "value": 0.24,
+   "unit": "um^2",
+   "desc": "Min area of met4"
+  },
+  "m4.5a": {
+   "value": 0.4,
+   "unit": "um",
+   "desc": "Min. spacing of features attached to or extending from huge_met4 for a distance of up to 0.400 µm to metal4 (rule not checked over non-huge met4 features)"
+  },
+  "m4.5b": {
+   "value": 0.4,
+   "unit": "um",
+   "desc": "Min. spacing of huge_met4 to metal4 excluding features checked by m4.5a"
+  },
+  "m4.7": {
+   "value": 0.2,
+   "unit": "um^2",
+   "flags": "CU",
+   "desc": "Min area of meta4 holes"
+  },
+  "m4.pd.1": {
+   "value": 0.7,
+   "flags": "RR",
+   "desc": "Min MM4_oxide_Pattern_density"
+  },
+  "m4.pd.2a": {
+   "value": 700.0,
+   "unit": "um",
+   "flags": "A",
+   "desc": "Rule m4.pd.1 has to be checked by dividing the chip into square regions of width and length equal to …"
+  },
+  "m4.pd.2b": {
+   "value": 70.0,
+   "flags": "A",
+   "desc": "Rule m4.pd.1 has to be checked by dividing the chip into steps of …"
+  },
+  "m4.11": {
+   "value": 10.0,
+   "unit": "um",
+   "flags": "CU",
+   "desc": "Max width of metal4"
+  },
+  "m4.12": {
+   "value": 10.0,
+   "flags": "CU",
+   "desc": "Add slots and remove vias and contacts if wider than….."
+  },
+  "m4.13": {
+   "value": 0.77,
+   "flags": "CU",
+   "desc": "Max pattern density (PD) of metal4; met4 overlapping pdm areas are excluded from the check"
+  },
+  "m4.14": {
+   "value": 50.0,
+   "unit": "um",
+   "flags": "CU",
+   "desc": "Met4 PD window size"
+  },
+  "m4.14a": {
+   "value": 25.0,
+   "unit": "um",
+   "flags": "CU",
+   "desc": "Met4 PD window step"
+  },
+  "m4.15": {
+   "value": 0.06,
+   "unit": "um",
+   "flags": "CU",
+   "desc": "Via3 must be enclosed by met4 by at least…"
+  },
+  "m4.16": {
+   "value": 0.85,
+   "unit": "um",
+   "flags": "CU",
+   "desc": "Min enclosure of pad by met4"
+  },
+  "via4.1": {
+   "value": 0.8,
+   "unit": "um",
+   "desc": "Min and max L and W of via4"
+  },
+  "via4.2": {
+   "value": 0.8,
+   "unit": "um",
+   "desc": "Spacing of via4 to via4"
+  },
+  "via4.3": {
+   "value": "0.8*L",
+   "desc": "Only min. square via4s are allowed except die seal ring where via4s are (Via4 CD)*L"
+  },
+  "via4.4": {
+   "value": 0.19,
+   "unit": "um",
+   "desc": "Via4 must be enclosed by Met4 by at least …"
+  },
+  "via4.irdrop.1": {
+   "value": 0.0,
+   "unit": "um",
+   "flags": "CU IR",
+   "desc": "For 1 <= n <= 4 via4’s on the same connector, mcon area pre- and post- Cu conversion must differ by no more than…"
+  },
+  "via4.irdrop.2": {
+   "value": 0.2,
+   "unit": "um",
+   "flags": "CU IR",
+   "desc": "For 5 <= n <= 10 via4’s on the same connector, mcon area pre- and post- Cu conversion must differ by no more than…"
+  },
+  "via4.irdrop.3": {
+   "value": 0.5,
+   "unit": "um",
+   "flags": "CU IR",
+   "desc": "For 11 <= n <= 100 via4’s on the same connector, mcon area pre- and post- Cu conversion must differ by no more than…"
+  },
+  "via4.irdrop.4": {
+   "value": 0.8,
+   "unit": "um",
+   "flags": "CU IR",
+   "desc": "For n > 100 via4’s on the same connector, mcon area pre- and post- Cu conversion must differ by no more than…"
+  },
+  "m5.1": {
+   "value": 1.6,
+   "unit": "um",
+   "desc": "Min width of met5"
+  },
+  "m5.2": {
+   "value": 1.6,
+   "unit": "um",
+   "desc": "Min spacing between two met5"
+  },
+  "m5.3": {
+   "value": 0.31,
+   "unit": "um",
+   "desc": "via4 must be enclosed by met5 by atleast"
+  },
+  "m5.4": {
+   "value": 4.0,
+   "unit": "um^2",
+   "desc": "Min area of met5 (For all flows except SKY130PIR*/SKY130PF*, the rule is exempted for probe pads which are exactly 1.42um by 1.42um)"
+  },
+  "pad.2": {
+   "value": 1.27,
+   "unit": "um",
+   "desc": "Min spacing of pad:dg to pad:dg"
+  },
+  "pad.3": {
+   "value": 30000.0,
+   "unit": "um^2",
+   "desc": "Max area of hugePad NOT top_metal"
+  },
+  "rdl.1": {
+   "value": 10.0,
+   "unit": "um",
+   "desc": "Min width of rdl"
+  },
+  "rdl.2": {
+   "value": 10.0,
+   "unit": "um",
+   "desc": "Min spacing between two rdl"
+  },
+  "rdl.3": {
+   "value": 10.75,
+   "unit": "um",
+   "desc": "Min enclosure of pad by rdl, except rdl interacting with bump"
+  },
+  "rdl.4": {
+   "value": 15.0,
+   "unit": "um",
+   "desc": "Min spacing between rdl and outer edge of the seal ring"
+  },
+  "rdl.5": {
+   "desc": "(rdl OR ccu1m.mk) must not overlap areaid.ft. Exempt the following from the check: (a) blankings in the frame (rule uses areaid.dt for exemption)"
+  },
+  "rdl.6": {
+   "value": 19.66,
+   "unit": "um",
+   "desc": "Min spacing of rdl to pad, except rdl interacting with bump"
+  },
+  "mf.1": {
+   "value": 0.8,
+   "unit": "um",
+   "desc": "Min. and max width of fuse"
+  },
+  "mf.2": {
+   "value": 7.2,
+   "unit": "um",
+   "desc": "Length of fuse"
+  },
+  "mf.3": {
+   "value": 2.76,
+   "unit": "um",
+   "desc": "Spacing between centers of adjacent fuses"
+  },
+  "mf.4": {
+   "value": 3.3,
+   "unit": "um",
+   "desc": "Spacing between center of fuse and fuse_metal (fuse shields are exempted)"
+  },
+  "mf.5": {
+   "value": 0.83,
+   "desc": "Max. extension of fuse_metal beyond fuse boundary"
+  },
+  "mf.6": {
+   "value": 3.3,
+   "unit": "um",
+   "desc": "Spacing (no overlapping) between fuse center and Metal1"
+  },
+  "mf.7": {
+   "value": 3.3,
+   "unit": "um",
+   "desc": "Spacing (no overlapping) between fuse center and LI"
+  },
+  "mf.8": {
+   "value": 2.66,
+   "unit": "um",
+   "desc": "Spacing (no overlapping) between fuse center and poly"
+  },
+  "mf.9": {
+   "value": 2.64,
+   "unit": "um",
+   "desc": "Spacing (no overlapping) between fuse center and tap"
+  },
+  "mf.10": {
+   "value": 3.25,
+   "unit": "um",
+   "desc": "Spacing (no overlapping) between fuse center and diff"
+  },
+  "mf.11": {
+   "value": 3.32,
+   "unit": "um",
+   "desc": "Spacing (no overlapping) between fuse center and nwell"
+  },
+  "mf.12": {
+   "value": "0.5x2.4",
+   "unit": "um",
+   "desc": "Size of fuse_shield"
+  },
+  "mf.13": {
+   "value": 2.2,
+   "unit": "um",
+   "desc": "Min. spacing of center of fuse to fuse_shield"
+  },
+  "mf.14": {
+   "value": 3.3,
+   "unit": "um",
+   "desc": "Max. spacing of center of fuse to fuse_shield"
+  },
+  "mf.15": {
+   "desc": "Fuse_shields are only placed between periphery metal (i.e., without fuse:dg) and non-isolated edges of fuse as defined by mf.16"
+  },
+  "mf.16": {
+   "value": 4.0,
+   "desc": "The edge of a fuse is considered non-isolated if wider than or equal to mf.2 and spaced to fuse_metal by less than …"
+  },
+  "mf.17": {
+   "value": 0.0,
+   "flags": "NC",
+   "desc": "Offset between fuse_shields center and fuse center"
+  },
+  "mf.18": {
+   "value": 0.6,
+   "unit": "um",
+   "desc": "Min and max space between fuse_shield and fuse_metal (opposite edges). Rule checked within 1 gridpoint."
+  },
+  "mf.19": {
+   "value": 3.3,
+   "unit": "um",
+   "desc": "Spacing (no overlapping) between fuse center and Metal2"
+  },
+  "mf.20": {
+   "desc": "Only one fuse per metal line allowed"
+  },
+  "mf.21": {
+   "value": 3.3,
+   "unit": "um",
+   "desc": "Min spacing , no overlap, between metal3 and fuse center"
+  },
+  "mf.22": {
+   "value": 1.96,
+   "unit": "um",
+   "desc": "Min spacing between fuse_contact to fuse_contact"
+  },
+  "mf.23": {
+   "desc": "Spacing (no overlapping) between fuse center and Metal4"
+  },
+  "mf.24": {
+   "value": 3.3,
+   "unit": "um",
+   "desc": "Spacing (no overlapping) between fuse center and Metal5"
+  },
+  "hvi.1": {
+   "value": 0.6,
+   "unit": "um",
+   "flags": "P",
+   "desc": "Min width of Hvi"
+  },
+  "hvi.2a": {
+   "value": 0.7,
+   "unit": "um",
+   "flags": "P",
+   "desc": "Min spacing of Hvi to Hvi"
+  },
+  "hvi.2b": {
+   "desc": "Manual merge if space is below minimum"
+  },
+  "hvi.4": {
+   "desc": "Hvi must not overlap tunm"
+  },
+  "hvi.5": {
+   "value": 0.7,
+   "unit": "um",
+   "desc": "Min space between hvi and nwell (exclude coincident edges)"
+  },
+  "hvnwell.8": {
+   "value": 2.0,
+   "unit": "um",
+   "desc": "Min space between HV_nwell and any nwell on different nets"
+  },
+  "hvnwell.9": {
+   "desc": "(Nwell overlapping hvi) must be enclosed by hvi"
+  },
+  "hvnwell.10": {
+   "flags": "TC",
+   "desc": "LVnwell and HnWell should not be on the same net (for the purposes of this check, short the connectivity through resistors); Exempt HnWell with li nets tagged “lv_net” using text.dg and Hnwell connected to nwell overlapping areaid.hl"
+  },
+  "hvnwell.11": {
+   "desc": "Nwell connected to the nets mentioned in the “Power_Net_Hv” field of the latcup GUI must be enclosed by hvi (exempt nwell inside areaid.hl). Also for the purposes of this check, short the connectivity through resistors. The rule will be checked in the latchup run and exempted for cells “s8tsg5_tx_ibias_gen” and “s8bbcnv_psoc3p_top_18”, “rainier_top, indus_top*”, “rainier_top, manas_top, ccg3_top”"
+  },
+  "hvdifftap.14": {
+   "value": 0.29,
+   "unit": "um",
+   "flags": "P",
+   "desc": "Min width of diff inside Hvi, except HV Pdiff resistors (difftap.14a)"
+  },
+  "hvdifftap.14a": {
+   "value": 0.15,
+   "unit": "um",
+   "flags": "P",
+   "desc": "Min width of diff inside Hvi, HV Pdiff resistors only"
+  },
+  "hvdifftap.15a": {
+   "value": 0.3,
+   "unit": "um",
+   "flags": "P",
+   "desc": "Min space of Hdiff to Hdiff"
+  },
+  "hvdifftap.15b": {
+   "value": 0.37,
+   "unit": "um",
+   "flags": "P",
+   "desc": "Min space of n+diff to non-abutting p+tap inside Hvi"
+  },
+  "hvdifftap.16": {
+   "value": 0.7,
+   "unit": "um",
+   "desc": "Min width tap butting diff on one or two sides inside Hvi (rule exempted inside UHVI)"
+  },
+  "hvdifftap.17": {
+   "value": 0.33,
+   "unit": "um",
+   "flags": "DE NE",
+   "desc": "P+ Hdiff or Pdiff inside areaid:hvnwell must be enclosed by Hv_nwell by at least ….[Rule exempted inside UHVI]"
+  },
+  "hvdifftap.18": {
+   "value": 0.43,
+   "unit": "um",
+   "flags": "DE NE",
+   "desc": "Spacing of N+ diff to HV_nwell (rule exempted inside UHVI)"
+  },
+  "hvdifftap.19": {
+   "value": 0.33,
+   "unit": "um",
+   "flags": "NE",
+   "desc": "N+ Htap must be enclosed by Hv_nwell by at least …Rule exempted inside UHVI."
+  },
+  "hvdifftap.20": {
+   "value": 0.43,
+   "unit": "um",
+   "desc": "Spacing of P+ tap to HV_nwell (Exempted for p+tap butting pwell.rs; rule exempted inside UHVI)"
+  },
+  "hvdifftap.21": {
+   "flags": "P",
+   "desc": "Diff or tap cannot straddle Hvi"
+  },
+  "hvdifftap.22": {
+   "value": 0.18,
+   "unit": "um",
+   "flags": "P",
+   "desc": "Min enclosure of Hdiff or Htap by Hvi. Rule exempted inside UHVI."
+  },
+  "hvdifftap.23": {
+   "value": 0.18,
+   "unit": "um",
+   "flags": "P",
+   "desc": "Space between diff or tap outside Hvi and Hvi"
+  },
+  "hvdifftap.24": {
+   "value": 0.43,
+   "unit": "um",
+   "flags": "DE NE",
+   "desc": "Spacing of nwell to N+ Hdiff (rule exempted inside UHVI)"
+  },
+  "hvdifftap.25": {
+   "value": 1.07,
+   "unit": "um",
+   "flags": "NC",
+   "desc": "Min space of N+ Hdiff inside HVI across non-abutting P+_tap"
+  },
+  "hvdifftap.26": {
+   "desc": "Min spacing between pwbm to difftap outside UHVI"
+  },
+  "hvpoly.13": {
+   "value": 0.5,
+   "unit": "um",
+   "flags": "P",
+   "desc": "Min width of poly over diff inside Hvi"
+  },
+  "hvpoly.14": {
+   "desc": "(poly and diff) cannot straddle Hvi"
+  },
+  "hvntm.X.1": {
+   "desc": "Hvntm can be drawn inside HVI. Drawn layer will be OR-ed with the CL and rechecked for CLDRC"
+  },
+  "hvntm.1": {
+   "value": 0.7,
+   "unit": "um",
+   "flags": "P",
+   "desc": "Width of hvntm"
+  },
+  "hvntm.2": {
+   "value": 0.7,
+   "unit": "um",
+   "flags": "P",
+   "desc": "Spacing of hvntm to hvntm"
+  },
+  "hvntm.3": {
+   "value": 0.185,
+   "unit": "um",
+   "flags": "P",
+   "desc": "Min. enclosure of (n+_diff inside Hvi) but not overlapping areaid.ce by hvntm"
+  },
+  "hvntm.4": {
+   "value": 0.185,
+   "unit": "um",
+   "flags": "P",
+   "desc": "Space, no overlap, between n+_diff outside Hvi and hvntm"
+  },
+  "hvntm.5": {
+   "value": 0.185,
+   "unit": "um",
+   "flags": "P DE",
+   "desc": "Space, no overlap, between p+_diff and hvntm"
+  },
+  "hvntm.6a": {
+   "value": 0.185,
+   "unit": "um",
+   "flags": "P",
+   "desc": "Space, no overlap, between p+_tap and hvntm (except along the diff-butting edge)"
+  },
+  "hvntm.6b": {
+   "value": 0.0,
+   "unit": "um",
+   "flags": "P",
+   "desc": "Space, no overlap, between p+_tap and hvntm along the diff-butting edge"
+  },
+  "hvntm.7": {
+   "value": 0.0,
+   "flags": "P",
+   "desc": "hvntm must enclose ESD_nwell_tap inside hvi by atleast"
+  },
+  "hvntm.9": {
+   "desc": "Hvntm must not overlap areaid.ce"
+  },
+  "hvntm.10": {
+   "desc": "Hvntm must overlap hvi"
+  },
+  "denmos.1": {
+   "value": 1.055,
+   "unit": "um",
+   "desc": "Min width of de_nFet_gate"
+  },
+  "denmos.2": {
+   "value": 0.28,
+   "unit": "um",
+   "desc": "Min width of de_nFet_source not overlapping poly"
+  },
+  "denmos.3": {
+   "value": 0.925,
+   "unit": "um",
+   "desc": "Min width of de_nFet_source overlapping poly"
+  },
+  "denmos.4": {
+   "value": 0.17,
+   "unit": "um",
+   "desc": "Min width of the de_nFet_drain"
+  },
+  "denmos.5": {
+   "value": 0.225,
+   "desc": "Min/Max extension of de_nFet_source over nwell"
+  },
+  "denmos.6": {
+   "value": 1.585,
+   "unit": "um",
+   "desc": "Min/Max spacing between de_nFet_drain and de_nFet_source"
+  },
+  "denmos.7": {
+   "value": 5.0,
+   "unit": "um",
+   "desc": "Min channel width for de_nFet_gate"
+  },
+  "denmos.8": {
+   "desc": "90 degree angles are not permitted for nwell overlapping de_nFET_drain"
+  },
+  "denmos.9a": {
+   "unit": "um",
+   "flags": "NC",
+   "desc": "All bevels on nwell are 45 degree, 0.43 µm from corners"
+  },
+  "denmos.9b": {
+   "unit": "um",
+   "flags": "NC",
+   "desc": "All bevels on de_nFet_drain are 45 degree, 0.05 µm from corners"
+  },
+  "denmos.10": {
+   "value": 0.66,
+   "unit": "um",
+   "desc": "Min enclosure of de_nFet_drain by nwell"
+  },
+  "denmos.11": {
+   "value": 0.86,
+   "unit": "um",
+   "desc": "Min spacing between p+ tap and (nwell overlapping de_nFet_drain)"
+  },
+  "denmos.12": {
+   "value": 2.4,
+   "unit": "um",
+   "desc": "Min spacing between nwells overlapping de_nFET_drain"
+  },
+  "denmos.13": {
+   "value": 0.13,
+   "unit": "um",
+   "desc": "de_nFet_source must be enclosed by nsdm by"
+  },
+  "denmos.14": {
+   "desc": "nvhv FETs must be enclosed by areaid.mt"
+  },
+  "depmos.1": {
+   "value": 1.05,
+   "unit": "um",
+   "desc": "Min width of de_pFet_gate"
+  },
+  "depmos.2": {
+   "value": 0.28,
+   "unit": "um",
+   "desc": "Min width of de_pFet_source not overlapping poly"
+  },
+  "depmos.3": {
+   "value": 0.92,
+   "unit": "um",
+   "desc": "Min width of de_pFet_source overlapping poly"
+  },
+  "depmos.4": {
+   "value": 0.17,
+   "unit": "um",
+   "desc": "Min width of the de_pFet_drain"
+  },
+  "depmos.5": {
+   "value": 0.26,
+   "desc": "Min/Max extension of de_pFet_source beyond nwell"
+  },
+  "depmos.6": {
+   "value": 1.19,
+   "unit": "um",
+   "desc": "Min/Max spacing between de_pFet_drain and de_pFet_source"
+  },
+  "depmos.7": {
+   "value": 5.0,
+   "unit": "um",
+   "desc": "Min channel width for de_pFet_gate"
+  },
+  "depmos.8": {
+   "desc": "90 degree angles are not permitted for nwell hole overlapping de_pFET_drain"
+  },
+  "depmos.9a": {
+   "unit": "um",
+   "flags": "NC",
+   "desc": "All bevels on nwell hole are 45 degree, 0.43 µm from corners"
+  },
+  "depmos.9b": {
+   "unit": "um",
+   "flags": "NC",
+   "desc": "All bevels on de_pFet_drain are 45 degree, 0.05 µm from corners"
+  },
+  "depmos.10": {
+   "value": 0.86,
+   "unit": "um",
+   "desc": "Min enclosure of de_pFet_drain by nwell hole"
+  },
+  "depmos.11": {
+   "value": 0.66,
+   "unit": "um",
+   "desc": "Min spacing between n+ tap and (nwell hole enclosing de_pFET_drain)"
+  },
+  "depmos.12": {
+   "value": 0.13,
+   "unit": "um",
+   "desc": "de_pFet_source must be enclosed by psdm by"
+  },
+  "depmos.13": {
+   "desc": "pvhv fets( except those with W/L = 5.0/0.66) must be enclosed by areaid.mt"
+  },
+  "extd.1": {
+   "desc": "Difftap cannot straddle areaid:en"
+  },
+  "extd.2": {
+   "desc": "DiffTap must have 2 or 3 coincident edges with areaid:en if enclosed by areaid:en"
+  },
+  "extd.3": {
+   "desc": "Poly must not be entirely overlapping difftap in areaid:en"
+  },
+  "extd.4": {
+   "desc": "Only cell name “s8rf_n20vhv1*” is a valid cell name for n20vhv1 device (Check in LVS as invalid device)"
+  },
+  "extd.5": {
+   "desc": "Only cell name “s8rf_n20vhviso1” is a valid cell name for n20vhviso1 device (Check in LVS as invalid device)"
+  },
+  "extd.6": {
+   "desc": "Only cell name “s8rf_p20vhv1” is a valid cell name for p20vhv1 device (Check in LVS as invalid device)"
+  },
+  "extd.7": {
+   "desc": "Only cell name “s8rf_n20nativevhv1*” is a valid cell name for n20nativevhv1 device (Check in LVS as invalid device)"
+  },
+  "extd.8": {
+   "desc": "Only cell name “s8rf_n20zvtvhv1*” is a valid cell name for n20zvtvhv1 device (Check in LVS as invalid device)"
+  },
+  "hv.X.1": {
+   "desc": "High voltage source/drain regions must be tagged by diff:hv"
+  },
+  "hv.X.3": {
+   "desc": "High voltage poly can be drawn over multiple diff regions that are ALL reverse-biased by at least 300 mV (existence of reverse-bias is not checked by the CAD flow). It can also be drawn over multiple diffs when all sources and all drain are shorted together. In these case, the high voltage poly can be tagged with the text:dg label with a value “hv_bb”. Exceptions to this use of the hv_bb label must be approved by technology. Under certain bias conditions, high voltage poly tagged with hv_bb can cross an nwell boundary. The poly of the drain extended device crosses nwell by construction and can be tagged with the “hv_bb” label. Use of the hv_bb label on high voltage poly crossing an nwell boundary must be approved by technology. All high voltage poly tagged with hv_bb will not be checked to hv.poly.1, hv.poly.2, hv.poly.3 and hv.poly.4."
+  },
+  "hv.X.4": {
+   "desc": "Any piece of layout that is shorted to hv_source/drain becomes a high voltage feature."
+  },
+  "hv.X.5": {
+   "desc": "In cases where an hv poly gate abuts only low voltage source and drain, the poly gate can be tagged with the text:dg label with a value “hv_lv”. In this case, the “hv_lv” tagged poly gate and its extensions will not be checked to hv.poly.6, but is checked by rules in the poly.-.- section. The use of the hv_lv label must be approved by technology."
+  },
+  "hv.X.6": {
+   "flags": "NC",
+   "desc": "Nwell biased at voltages >= 7.2V must be tagged with text “shv_nwell”"
+  },
+  "hv.nwell.1": {
+   "value": 2.5,
+   "unit": "um",
+   "desc": "Min spacing of nwell tagged with text “shv_nwell” to any nwell on different nets"
+  },
+  "hv.diff.1a": {
+   "value": 0.3,
+   "unit": "um",
+   "desc": "Minimum hv_source/drain spacing to diff for edges of hv_source/drain and diff not butting tap"
+  },
+  "hv.diff.1b": {
+   "value": 0.3,
+   "unit": "um",
+   "desc": "Minimum spacing of (n+/p+ diff resistors and diodes) connected to hv_source/drain to diff"
+  },
+  "hv.diff.2": {
+   "value": 0.43,
+   "unit": "um",
+   "flags": "DE",
+   "desc": "Minimum spacing of nwell connected to hv_source/drain to n+ diff"
+  },
+  "hv.diff.3a": {
+   "value": 0.55,
+   "unit": "um",
+   "desc": "Minimum n+ hv_source/drain spacing to nwell"
+  },
+  "hv.diff.3b": {
+   "value": 0.55,
+   "unit": "um",
+   "desc": "Minimum spacing of (n+ diff resistors and diodes) connected to hv_source/drain to nwell"
+  },
+  "hv.poly.1": {
+   "desc": "Hv poly feature hvPoly (including hv poly resistors) can be drawn over only one diff region and is not allowed to cross nwell boundary except (1) as allowed in rule .X.3 and (2) nwell hole boundary in depmos"
+  },
+  "hv.poly.2": {
+   "value": 0.3,
+   "unit": "um",
+   "desc": "Min spacing of hvPoly (including hv poly resistor) on field to diff (diff butting hvPoly are excluded)"
+  },
+  "hv.poly.3": {
+   "value": 0.55,
+   "unit": "um",
+   "desc": "Min spacing of hvPoly (including hv poly resistor) on field to n-well (exempt poly stradding nwell in a denmos/depmos)"
+  },
+  "hv.poly.4": {
+   "value": 0.3,
+   "unit": "um",
+   "desc": "Enclosure of hvPoly (including hv poly resistor) on field by n-well (exempt poly stradding nwell in a denmos/depmos)"
+  },
+  "hv.poly.6a": {
+   "value": 0.16,
+   "desc": "Min extension of poly beyond hvFET_gate (exempt poly extending beyond diff along the S/D direction in a denmos/depmos)"
+  },
+  "hv.poly.6b": {
+   "value": 0.16,
+   "desc": "Extension of hv poly beyond FET_gate (including hvFET_gate; exempt poly extending beyond diff along the S/D direction in a denmos/depmos)"
+  },
+  "hv.poly.7": {
+   "desc": "Minimum overlap of hv poly ring_FET and diff"
+  },
+  "hv.poly.8": {
+   "desc": "Any poly gate abutting hv_source/drain becomes a hvFET_gate"
+  },
+  "vhvi.vhv.1": {
+   "flags": "NC",
+   "desc": "Terminals operating at nominal 12V (maximum 16V) bias must be tagged as Very-High-Voltage (VHV) using vhvi:dg layer"
+  },
+  "vhvi.vhv.2": {
+   "flags": "NC",
+   "desc": "A source or drain of a drain-extended device can be tagged by vhvi:dg. A device with either source or drain (not both) tagged with vhvi:dg serves as a VHV propagation stopper"
+  },
+  "vhvi.vhv.3": {
+   "flags": "NC",
+   "desc": "Any feature connected to VHVSourceDrain becomes a very-high-voltage feature"
+  },
+  "vhvi.vhv.4": {
+   "flags": "NC",
+   "desc": "Any feature connected to VHVPoly becomes a very-high-voltage feature"
+  },
+  "vhvi.vhv.5": {
+   "desc": "Diffusion that is not a part of a drain-extended device (i.e., diff not areaid:en) must not be on the same net as VHVSourceDrain. Only diffusion inside areaid.ed and LV diffusion tagged with vhvi:dg are exempted."
+  },
+  "vhvi.vhv.6": {
+   "flags": "NC",
+   "desc": "Poly resistor can act as a VHV propagation stopper. For this, it should be tagged with text “vhv_block”"
+  },
+  "vhvi.1": {
+   "value": 0.02,
+   "unit": "um",
+   "desc": "Min width of vhvi:dg"
+  },
+  "vhvi.2": {
+   "desc": "Vhvi:dg cannot overlap areaid:ce"
+  },
+  "vhvi.3": {
+   "desc": "VHVGate must overlap hvi:dg"
+  },
+  "vhvi.4": {
+   "desc": "Poly connected to the same net as a VHVSourceDrain must be tagged with vhvi:dg layer"
+  },
+  "vhvi.5": {
+   "desc": "Vhvi:dg cannot straddle VHVSourceDrain"
+  },
+  "vhvi.6": {
+   "desc": "Vhvi:dg overlapping VHVSourceDrain must not overlap poly"
+  },
+  "vhvi.7": {
+   "desc": "Vhvi:dg cannot straddle VHVPoly"
+  },
+  "vhvi.8": {
+   "value": 11.24,
+   "unit": "um",
+   "desc": "Min space between nwell tagged with vhvi:dg and deep nwell, nwell, or n+diff on a separate net (except for n+diff overlapping nwell tagged with vhvi:dg)."
+  },
+  "uhvi.1": {
+   "desc": "diff/tap can not straddle UHVI"
+  },
+  "uhvi.2": {
+   "desc": "poly can not straddle UHVI"
+  },
+  "uhvi.3": {
+   "desc": "pwbm.dg must be enclosed by UHVI (exempt inside areaid.lw)"
+  },
+  "uhvi.4": {
+   "desc": "dnw.dg can not straddle UHVI"
+  },
+  "uhvi.5": {
+   "desc": "UHVI must enclose areaid.ext"
+  },
+  "uhvi.6": {
+   "desc": "UHVI must enclose dnwell"
+  },
+  "uhvi.7": {
+   "desc": "natfet.dg must be enclosed by UHVI layer by at least"
+  },
+  "uhvi.8": {
+   "desc": "Minimum width of natfet.dg"
+  },
+  "uhvi.9": {
+   "desc": "Minimum Space spacing of natfet.dg"
+  },
+  "uhvi.10": {
+   "desc": "natfet.dg layer is not allowed"
+  },
+  "ulvt-.1": {
+   "desc": "areaid.low_vt must enclose dnw for the UHV dnw-psub diode texted “condiodeHvPsub”"
+  },
+  "ulvt-.2": {
+   "desc": "areaid.low_vt must enclose pwbm.dg for the UHV dnw-psub diode texted “condiodeHvPsub”"
+  },
+  "ulvt-.3": {
+   "desc": "areaid.low_vt can not straddle UHVI"
+  },
+  "pwres.1": {
+   "flags": "NC",
+   "desc": "Pwell resistor has to be enclosed by the res layer"
+  },
+  "pwres.2": {
+   "value": 2.65,
+   "unit": "um",
+   "desc": "Min/Max width of pwell resistor"
+  },
+  "pwres.3": {
+   "value": 26.5,
+   "unit": "um",
+   "desc": "Min length of pwell resistor"
+  },
+  "pwres.4": {
+   "value": 265.0,
+   "unit": "um",
+   "desc": "Max length of pwell resistor"
+  },
+  "pwres.5": {
+   "value": 0.22,
+   "unit": "um",
+   "desc": "Min/Max spacing of tap inside the pwell resistor to nwell"
+  },
+  "pwres.6": {
+   "value": 0.53,
+   "unit": "um",
+   "desc": "Min/Max width of tap inside the pwell resistor"
+  },
+  "pwres.7a": {
+   "desc": "Every pwres_terminal must enclose 12 licon1"
+  },
+  "pwres.7b": {
+   "desc": "Every pwres_terminal must enclose 12 mcons if routed through metal1"
+  },
+  "pwres.8": {
+   "desc": "Diff or poly is not allowed in the pwell resistor."
+  },
+  "pwres.9": {
+   "desc": "Nwell surrounding the pwell resistor must have a full ring of contacted tap strapped with metal."
+  },
+  "pwres.10": {
+   "desc": "The res layer must abut pwres_terminal on opposite and parallel edges"
+  },
+  "pwres.11": {
+   "desc": "The res layer must abut nwell on opposite and parallel edges not checked in Rule pwres.10"
+  },
+  "rfdiode.1": {
+   "desc": "Only 90 degrees allowed for areaid.re"
+  },
+  "rfdiode.2": {
+   "desc": "areaid.re must be coincident with nwell for the rf nwell diode"
+  },
+  "rfdiode.3": {
+   "desc": "areaid.re must be coincident with innwer edge of the nwell ring for the rf pwell-deep nwell diode Allowed PNP layout Layout: pnppar Allowed NPN layout Layout: npnpar1x1"
+  }
+ }
+}

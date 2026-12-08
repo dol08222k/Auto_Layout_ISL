@@ -1,0 +1,12 @@
+output/
+__pycache__/
+*.pyc
+*.log
+
+# local Korean translation, not published
+README_KO.md
+
+# setup/install.sh python / tools, run_cell.sh --docker
+setup/.venv/
+setup/tools/
+setup/.venv-docker/

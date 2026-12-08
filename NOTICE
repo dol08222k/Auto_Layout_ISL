@@ -1,0 +1,12 @@
+Auto_Layout_ISL
+Copyright 2026 HyeonWook Kim, Integrated Systems Lab (ISL), Kookmin University
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+src/CELL_GEN/ilp/rules_sky130.json contains the SkyWater SKY130 periphery rule tables (rule names, values and
+descriptions) from the SkyWater PDK documentation, https://skywater-pdk.readthedocs.io/en/main/rules/periphery.html,
+Copyright 2020 The SkyWater PDK Authors, licensed under the Apache License, Version 2.0.
+
+Apart from that table the repository contains no third-party material. The SkyWater SKY130 PDK (Apache 2.0), open_pdks (Apache 2.0),
+KLayout, magic, netgen, OR-Tools, ciel and the LibreLane image are installed by the user and used at run time; see README.md for their sources
+and licenses.

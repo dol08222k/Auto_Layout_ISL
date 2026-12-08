@@ -1,0 +1,69 @@
+{
+ "_help": {
+  "_": "Generator settings; every value below is the default. Keys starting with _ are not read. Every key is also a run_cell.sh option, --key-name VALUE (cell_height -> --cell-height 20, pin_layer -> --pin-layer inputs:met3, pin_side -> --pin out:LR, solver -> --place-time / --route-time / --workers; ./run_cell.sh --help). Priority: command line, then the environment variables ILP_PLACE_T / ILP_CHAN_T / ILP_CORES (solver) and FIRST_PTOP (pmos_top), then this file. 'per cell': the value can also be {\"CELL\": value, ...}; the cells listed get it, the others the default. Your own settings file (--settings FILE or CELLGEN_SETTINGS=/path/to/file.json) needs only the keys you change; the others keep the values here.",
+
+  "_cell_outline": "---------------- cell outline",
+  "cell_height": "um, per cell: bottom rail edge to top rail edge, the height cells abut at; 0 = as low as the cell allows. The channel grows to reach it; below the minimum the run stops and names the minimum. Wins over channel_height.",
+  "channel_height": "um, per cell: routing channel between the NMOS and PMOS guard rings; 0 = what the tracks need. Below the need the run stops and names the minimum.",
+  "channel_align": "per cell: where the trunks sit in a taller channel: \"centre\" or \"low\" (at the bottom)",
+  "max_width": "um, per cell: upper limit of the cell width; 0 = none (the placement minimises the area)",
+  "pmos_top": "per cell: true = PMOS ring and supply rail on top, NMOS and ground below; false = the reverse",
+  "guard_ring_width": "um: guard-ring strip width, >= 0.6",
+
+  "_devices": "---------------- devices",
+  "fwmax": "um: max finger width; a wider device is split into equal fingers (even count when > 1, shared by the P and N devices of a stage: W 12u, fwmax 5 -> 4 fingers of 3u)",
+
+  "_routing": "---------------- routing",
+  "route_layer": "channel trunk metal: \"met2\" (internal routing on met1 + met2 only), \"met3\" (trunks always on met3), \"auto\" (met3 when the longest trunk is longer than m3_trunk_min_len)",
+  "m3_trunk_min_len": "um, per cell: trunk length above which route_layer \"auto\" goes to met3",
+  "route_width": "um: signal wire width (trunks and edge pins), >= 0.14 (met2 minimum)",
+  "via_cuts": "cuts per via level, 1 to 4, in one column",
+
+  "_pins": "---------------- pins",
+  "pin_layer": "pin metal per key: \"inputs\" (all input pins), \"outputs\" (all output pins), \"power\" (supply rails) or a pin name (wins over its group). Signal pins met1 .. met4 or \"auto\" (= the trunk metal): a pin metal other than the trunk metal runs straight in from the edge to the net's first junction when nothing is in the way, else as far as it can, and a via stack joins it to the trunk there. Supply rails met1 .. met4.",
+  "pin_width": "keys as pin_layer. Signal pins: pin and trunk width (um, >= route_width). power / a supply net: rail height (um, >= guard_ring_width; a taller rail grows the cell outwards).",
+  "pin_depth": "um: how far an edge pin reaches into the cell, >= 0.2",
+  "pin_side": "per cell: {\"CELL\": {\"pin\": \"L\" | \"R\" | \"LR\"}}; pins not listed: inputs on the left edge, outputs on the right",
+
+  "_solver": "---------------- solver (CP-SAT)",
+  "solver": "place_time: time limit of the placement (s); route_time: time limit of the channel routing (s, after a first 30 s try); workers: threads (more usually find a smaller placement in the same time)",
+
+  "_by_hand": "---------------- placement by hand (rarely needed)",
+  "place_seq": "{\"CELL\": [[\"dev\", \"dev\", ...]]}: fixed left-to-right device order instead of the optimised one",
+  "place_dogleg": "[\"CELL\", ...]: placement without vertical constraints; the channel router resolves them with doglegs"
+ },
+
+ "cell_height": 0,
+ "channel_height": 0,
+ "channel_align": "centre",
+ "max_width": 0,
+ "pmos_top": true,
+ "guard_ring_width": 0.6,
+
+ "fwmax": 5.0,
+
+ "route_layer": "auto",
+ "m3_trunk_min_len": 20.0,
+ "route_width": 0.28,
+ "via_cuts": 2,
+
+ "pin_layer": {
+  "inputs": "met2",
+  "outputs": "met2",
+  "power": "met1"
+ },
+ "pin_width": {
+  "power": 2.0
+ },
+ "pin_depth": 0.4,
+ "pin_side": {},
+
+ "solver": {
+  "place_time": 300,
+  "route_time": 240,
+  "workers": 1
+ },
+
+ "place_seq": {},
+ "place_dogleg": []
+}
